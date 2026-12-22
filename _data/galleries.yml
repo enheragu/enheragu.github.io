@@ -26,37 +26,37 @@ branches:
       camera: "iPhone 12 Pro"
       date: "[12/2026]"
     - name: 12_2026_phd_husky_squirrel_01.JPG
-      text: "Then a squirrel comes over to inspect the bumper."
+      text: "Seems like the robot was due a technical inspection."
       author: Enrique Heredia
       camera: "iPhone 12 Pro"
       date: "[12/2026]"
     - name: 12_2026_phd_husky_squirrel_03.JPG
-      text: "Checking the other side too."
+      text: "Yeah, the back of the robot too."
       author: Enrique Heredia
       camera: "iPhone 12 Pro"
       date: "[12/2026]"
     - name: 12_2026_phd_husky_squirrel_keys.JPG
-      text: "Trying to start it up with the key."
+      text: "Not sure if it wants to steal the keys or just take control of the robot."
       author: Enrique Heredia
       camera: "iPhone 12 Pro"
       date: "[12/2026]"
       layout: tall
       thumb_position: right center
     - name: 12_2026_phd_husky_squirrel_04.JPG
-      text: "On board, exploring the sensors on the deck."
+      text: "'What are all those things? Can I use them?'"
       author: Enrique Heredia
       camera: "iPhone 12 Pro"
       date: "[12/2026]"
       layout: tall
       thumb_position: center top
     - name: 12_2026_phd_husky_squirrel_06.JPG
-      text: "Climbing up the sensor mast."
+      text: "'Yeah, I need to check those too.'"
       author: Enrique Heredia
       camera: "iPhone 12 Pro"
       date: "[12/2026]"
       layout: tall
     - name: 12_2026_phd_husky_squirrel_08.JPG
-      text: "Summit reached, right next to the LiDAR."
+      text: "'Oh, it's hot in here, how comfy!' (yeah, the LiDAR gets quite warm)."
       author: Enrique Heredia
       camera: "iPhone 12 Pro"
       date: "[12/2026]"
@@ -110,21 +110,21 @@ branches:
     images:
     - name: 07_2026_phd_aemcco_conference.JPG
       text: "AEMCCO methodology and outreach award."
-      author: " "
-      camera: " "
+      author: "Alejandro Rujano"
+      camera: "iPone 12 Pro Frontal Camera"
       date: "[07/2026]"
   - id: phd-bremen-2026
     label: "[05–07/2026] · DFKI Bremen (2nd research stay)"
     images:
     - name: 07_2026_phd_bremen.JPG
       text: "Research stay at DFKI, Bremen."
-      author: " "
-      camera: " "
+      author: "Enrique Heredia"
+      camera: "iPone 12 Pro Frontal Camera"
       date: "[07/2026]"
     - name: 07_2026_phd_bremen_robot.JPG
       text: "At DFKI, Bremen."
-      author: " "
-      camera: " "
+      author: "Enrique Heredia"
+      camera: "iPone 12 Pro"
       date: "[07/2026]"
   - id: phd-bremen-2025
     label: "[12/2025] · DFKI Bremen (research stay)"
@@ -136,16 +136,16 @@ branches:
       date: "[12/2025]"
     - name: 12_2025_phd_bremen_calibration.webp
       text: "Sensor calibration at DFKI, Bremen."
-      author: " "
-      camera: " "
+      author: "Enrique Heredia"
+      camera: "iPone 12 Pro"
       date: "[12/2025]"
   - id: phd-umh-2025
     label: "[11/2025] · Robot @ UMH"
     images:
     - name: 11_2025_phd_robot_umh.JPG
       text: "Robot setup at UMH."
-      author: " "
-      camera: " "
+      author: "Enrique Heredia"
+      camera: "iPone 12 Pro"
       date: "[11/2025]"
 
 - name: "UMH"
@@ -155,19 +155,19 @@ branches:
     label: "[06/2022] · M.Sc. Thesis"
     images:
     - name: 06_2022_umh_01.jpg
-      text: " "
-      author: " "
-      camera: " "
+      text: "Some improvised setup for those GPS tests."
+      author: "Enrique Heredia"
+      camera: "iPone 12 Pro"
       date: "[06/2022]"
     - name: 06_2022_umh_02.jpg
-      text: " "
-      author: " "
-      camera: " "
+      text: "Other times there was no setup, just the floor."
+      author: "Enrique Heredia"
+      camera: "iPone 12 Pro"
       date: "[06/2022]"
     - name: 06_2022_umh_03.jpg
-      text: " "
-      author: " "
-      camera: " "
+      text: "Going for a walk with the newly integrated sensors."
+      author: "Enrique Heredia"
+      camera: "iPone 12 Pro"
       date: "[06/2022]"
 
 - name: "PROACT"
@@ -178,7 +178,7 @@ branches:
     images:
     - name: 04_2021_proact_01.jpg
       text: "Part of the PROACT team after the successful field test campaign, held remotely due to COVID-19 restrictions."
-      author: " "
+      author: "Enrique Heredia"
       camera: "Screenshot :)"
       date: "[04/2021]"
 
@@ -189,25 +189,25 @@ branches:
     label: "[10/2020] · Bremen Field Tests (2nd campaign)"
     images:
     - name: 10_2020_ade_bremen_00.jpg
-      text: Image from.
+      text: "As usual in field tests, coding happens where it can (in a chair in the middle of... what?)."
       author: Ricardo Sanchez
-      camera: Phone
+      camera: "iPone 12 Pro"
       date: "[10/2020]"
     - name: 10_2020_ade_bremen_01.jpg
       thumb_position: left center
-      text: Image from.
+      text: "Wide view of the testing area with the SherpaTT robot."
       author: Enrique Heredia
-      camera: Phone
+      camera: "iPone 12 Pro"
       date: "[10/2020]"
     - name: 10_2020_ade_bremen_02.jpg
-      text: Image from.
+      text: "Extra view of the testing area with the SherpaTT robot."
       author: Enrique Heredia
-      camera: Phone
+      camera: "iPone 12 Pro"
       date: "[10/2020]"
     - name: 10_2020_ade_bremen_03.jpg
-      text: " "
-      author: " "
-      camera: " "
+      text: "Getting the robot ready for the testing area."
+      author: "Enrique Heredia"
+      camera: "iPone 12 Pro"
       date: "[10/2020]"
 
   - id: ade-bremen-2020-07
@@ -216,17 +216,17 @@ branches:
     - name: 07_2020_ade_bremen_00.jpg
       text: DFKI outdoor test facilities.
       author: Enrique Heredia
-      camera: Phone
+      camera: "iPone 12 Pro"
       date: "[07/2020]"
     - name: 07_2020_ade_bremen_01.jpg
       text: Myself with the SherpaTT robot.
       author: Ricardo Sanchez
-      camera: Phone
+      camera: "iPone 12 Pro"
       date: "[07/2020]"
     - name: 07_2020_ade_gmv_00.jpg
       text: GMV's Foxizirc robot prepared for nuclear scenario tests.
       author: Enrique Heredia
-      camera: Phone
+      camera: "iPone 12 Pro"
       date: "[07/2020]"
 
 - name: "ERGO"
@@ -236,54 +236,54 @@ branches:
     label: "[12/2018] · Gara Medouar, Morocco"
     images:
     - name: 12_2018_ergo_garam_00.jpg
-      text: Camp in the desert.
-      author: " "
+      text: Testing camp in the desert near Gara Medouar.
+      author: "Enrique Heredia"
       camera: Phone
       date: "[12/2018]"
     - name: 12_2018_ergo_garam_01.jpg
-      text: " "
-      author: " "
-      camera: " "
+      text: "Closer view of the testing camp from above."
+      author: "Enrique Heredia"
+      camera: Phone
       date: "[12/2018]"
     - name: 12_2018_ergo_garam_02.jpg
       text: SherpaTT robot at the campsite.
-      author: " "
+      author: "Enrique Heredia"
       camera: Phone
       date: "[12/2018]"
     - name: 12_2018_ergo_garam_03.jpg
-      text: Image from.
-      author: " "
+      text: SherpaTT robot working already.
+      author: "Enrique Heredia"
       camera: Phone
       date: "[12/2018]"
     - name: 12_2018_ergo_garam_04.jpg
       text: SherpaTT robot with Gara Medouar in the background.
-      author: " "
+      author: "Enrique Heredia"
       camera: Phone
       date: "[12/2018]"
     - name: 12_2018_ergo_garam_05.jpg
-      text: Image from.
+      text: SherpaTT traversing the desert.
       author: Jorge Ocon
       camera: Phone
       date: "[12/2018]"
     - name: 12_2018_ergo_garam_06.jpg
-      text: " "
-      author: " "
-      camera: " "
+      text: "Coding and debugging sometimes happens in the most unexpected places, like in the desert."
+      author: "Enrique Heredia"
+      camera: "Phone"
       date: "[12/2018]"
     - name: 12_2018_ergo_garam_07.jpg
-      text: " "
-      author: " "
-      camera: " "
+      text: "Enjoying the day off with the team."
+      author: "-"
+      camera: "Phone"
       date: "[12/2018]"
     - name: 12_2018_ergo_garam_08.jpg
-      text: " "
-      author: " "
-      camera: " "
+      text: "Cold morning waiting for the packed lunch to go to the campsite."
+      author: "Jorge Ocón"
+      camera: "Phone"
       date: "[12/2018]"
     - name: 12_2018_ergo_garam_09.jpg
-      text: " "
-      author: " "
-      camera: " "
+      text: "SherpaTT getting ready in the morning for a whole day of testing."
+      author: "Enrique Heredia"
+      camera: "Phone"
       date: "[12/2018]"
     - name: ergo_final_test_shotD2018_346_12_01_23X8_02Y7_99H0_20.png
       text: Part of the ERGO team at the Morocco (Gara Medouar) field tests.
@@ -310,19 +310,19 @@ branches:
       camera: Phone
       date: "[11/2018]"
     - name: 11_2018_ergo_xaluka_03.jpg
-      text: " "
-      author: " "
-      camera: " "
+      text: "Day off to explore the desert with the team."
+      author: "-"
+      camera: "Phone"
       date: "[11/2018]"
     - name: 11_2018_ergo_xaluka_04.jpg
-      text: " "
+      text: "GMV and KCL team with the SherpaTT robot at the Xaluka Testing Workshop."
       author: " "
-      camera: " "
+      camera: "Phone"
       date: "[11/2018]"
     - name: 11_2018_ergo_xaluka_05.jpg
-      text: " "
-      author: " "
-      camera: " "
+      text: "Just past sunset with the robot still exploring the Xaluka environment."
+      author: "Enrique Heredia"
+      camera: "PhoneVal"
       date: "[11/2018]"
 
   - id: ergo-gmv-2018

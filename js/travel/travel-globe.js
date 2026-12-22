@@ -21,6 +21,8 @@
   var K_MAX = 40;          // max zoom: pins ~30 km apart still separate
   var FIT_K_MAX = 6;       // "show all" never zooms in further than this
   var DETAIL_K = 2.5;      // above this zoom the 50m world is used (lazy-loaded)
+  var WHEEL_STEP = 0.5;    // max log2 zoom per Ctrl+wheel event: a mouse notch is x1.41
+  var WHEEL_MS = 200;      // each Ctrl+wheel step is eased over this time
   var TILT = 30;           // latitude at the centre before anything is framed
   var PIN_GAP = 4;         // px between pins before they merge into a cluster
   var DONUT = 3.5;         // donut ring thickness (px)
@@ -133,9 +135,8 @@
       .scaleExtent([1, K_MAX])
       .filter(function (ev) {
         if (ev.type.indexOf('touch') === 0) return false;   // see touch handler below
-        if (ev.type === 'wheel') {
-          if (ev.ctrlKey || ev.metaKey) return true;
-          if (opts.onHint) opts.onHint('wheel');   // plain wheel scrolls the page
+        if (ev.type === 'wheel') {   // Ctrl/Cmd + wheel: own handler below
+          if (!(ev.ctrlKey || ev.metaKey) && opts.onHint) opts.onHint('wheel');   // plain wheel scrolls the page
           return false;
         }
         return !ev.button;
@@ -195,6 +196,21 @@
       if (pinch && ev.touches.length < 2) { pinch = null; resumeSpinSoon(); }
     });
 
+    // Ctrl/Cmd + wheel (a trackpad pinch also arrives as Ctrl + wheel). d3's own
+    // wheel zoom jumps at once and, with Ctrl held, uses a x10 step meant for
+    // pinch: a mouse notch zoomed x4. Same step formula, capped per event and
+    // eased like the buttons; steps add up while a zoom is running.
+    var wheelK = null, wheelTimer = null;
+    surface.addEventListener('wheel', function (ev) {
+      if (!(ev.ctrlKey || ev.metaKey)) return;
+      ev.preventDefault();
+      var step = -ev.deltaY * (ev.deltaMode === 1 ? 0.05 : ev.deltaMode ? 1 : 0.002) * 10;
+      wheelK = clamp((wheelK || k) * Math.pow(2, clamp(step, -WHEEL_STEP, WHEEL_STEP)), 1, K_MAX);
+      turnTo(centreLonLat(), wheelK, WHEEL_MS, d3.easeCubicOut);
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(function () { wheelK = null; }, WHEEL_MS);
+    }, { passive: false });
+
     // A click on the globe itself (not a pin, not after a drag) = background
     svg.on('click.background', function (ev) {
       if (!ev.target.closest('.travel-pin') && opts.onBackground) opts.onBackground();
@@ -206,8 +222,8 @@
       svg.property('__zoom', zoomState);
     }
 
-    // Animate to centre `ll` at zoom `kTarget`
-    function turnTo(ll, kTarget, ms) {
+    // Animate to centre `ll` at zoom `kTarget` (ease: default ease-in-out)
+    function turnTo(ll, kTarget, ms, ease) {
       stopSpin();
       var r0 = rotation.slice();
       var r1 = [r0[0] + wrap180(-ll[0] - r0[0]), clamp(-ll[1], -85, 85), 0];
@@ -219,7 +235,7 @@
         return;
       }
       var ir = d3.interpolate(r0, r1);
-      svg.transition('turn').duration(ms).ease(d3.easeCubicInOut)
+      svg.transition('turn').duration(ms).ease(ease || d3.easeCubicInOut)
         .on('end', resumeSpinSoon)
         .tween('turn', function () {
           return function (t) {

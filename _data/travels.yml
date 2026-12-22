@@ -117,6 +117,11 @@ places:
   country: "Spain"
   lat: 36.8298
   lon: -2.4057
+- id: valencia
+  name: "Valencia"
+  country: "Spain"
+  lat: 39.4699
+  lon: -0.3763
 - id: cordoba-ar
   name: "Córdoba"
   country: "Argentina"
@@ -206,6 +211,18 @@ events:
     tasks: null
     type: "Investigación"
   gallery: phd-cordoba-2026
+- kind: conference
+  place: valencia
+  attended: false     # presented by Laura Cepero (certificate); I was not at the congress
+  from: "2026-09-09"
+  to: "2026-09-11"
+  title: "XV Conference of the Spanish Society for Experimental Psychology and II Joint SEPEX-BAPS Meeting (SEPEX 2026)"
+  pubs: [cepero2026sepex]
+  cvn:
+    organizer: "Universitat de València (comité organizador), SEPEX (Sociedad Española de Psicología Experimental) y BAPS"
+    scope: "Unión Europea"   # joint meeting with the Belgian society (BAPS), held in Spain: same criterion as V CAIED Elche in the CVN
+    proceedings: "XV SEPEX & Joint SEPEX-BAPS meeting 2026. Book of abstracts (preliminary), Fundación Universidad Empresa de Valencia (2026), ISBN 978-84-09-88890-0, p. 293"
+    source: "programa oficial (póster G19, Valencia, 9-11 Sep. 2026) y certificado verificable en av.adeituv.es/av/certificados (dice «oral» por error; programa y libro: póster)"
 - kind: conference
   place: almeria
   from: "2026-07-07"    # full congress span (official site + attendance certificates)
