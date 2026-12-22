@@ -1,6 +1,6 @@
 ---
 title: Research Projects
-description: Research projects by Enrique Heredia Aguado in robotics, computer vision and AI, including funded collaborations and applied research work.
+description: Research projects by Enrique Heredia Aguado in robotics, computer vision, and AI, including funded collaborations and applied research work.
 layout: default
 permalink: /projects/
 custom_js: 

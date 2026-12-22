@@ -1,6 +1,6 @@
 ---
 title: Around the World
-description: Where research has taken Enrique Heredia Aguado, and where it reached — conferences, research stays and robotics field campaigns on an interactive globe.
+description: Where research has taken Enrique Heredia Aguado, and where it reached. Conferences, research stays, and robotics field tests on an interactive globe.
 layout: default
 permalink: /travel/
 custom_css:
@@ -107,7 +107,7 @@ custom_js:
         <div class="travel-log-panel">
             <h2 class="travel-log-title" id="travel-log">Travel log</h2>
             <p class="travel-log-lead">Pick a trip to find it on the globe.</p>
-            <p class="travel-log-legend">Sometimes I took the research there myself <span class="travel-log-key">(<span class="travel-log-key-mark" aria-hidden="true"></span>)</span>; other times colleagues carried it further <span class="travel-log-key is-away">(<span class="travel-log-key-mark" aria-hidden="true"></span>)</span>.</p>
+            <p class="travel-log-legend">Sometimes I took the research there myself <span class="travel-log-key">(<span class="travel-log-key-mark" aria-hidden="true"></span>)</span>. Other times colleagues carried it further <span class="travel-log-key is-away">(<span class="travel-log-key-mark" aria-hidden="true"></span>)</span>.</p>
             {% assign tv_years = tv.events | group_by_exp: "ev", "ev.from | slice: 0, 4" %}
             {% for year in tv_years %}
             <div class="travel-log-year">

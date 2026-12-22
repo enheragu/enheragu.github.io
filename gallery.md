@@ -1,6 +1,6 @@
 ---
 title: Gallery
-description: Photo gallery of Enrique Heredia Aguado with snapshots from robotics field tests, conferences and laboratory work and other nice photos I like :).
+description: Photo gallery of Enrique Heredia Aguado with snapshots from robotics field tests, conferences, and laboratory work, and other nice photos I like :).
 layout: default
 permalink: /gallery/
 shared_custom_css:

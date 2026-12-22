@@ -88,6 +88,17 @@
 
 %% =========================== BOOK CHAPTERS ===============================
 
+@incollection{heredia2026reprojection_fusion,
+  author = {Heredia-Aguado, Enrique and Alfaro-P{\'e}rez, Marcos and Flores, Mar{\'i}a and Paya, Luis and Valiente, David and Gil, Arturo},
+  title = {A Comparative Evaluation of Reprojection-Based Multispectral Fusion for Deep Learning Detection Under Daytime and Nighttime Conditions},
+  booktitle = {Informatics in Control, Automation and Robotics},
+  year = {2026},
+  publisher = {Springer},
+  abstract = {Robust object detection under varying illumination conditions remains a critical challenge in applications such as search and rescue (SAR) operations and autonomous surveillance. Fusing visible-spectrum (RGB) and thermal infrared images constitutes a promising strategy to overcome the inherent limitations of each individual modality. This paper presents a comparative evaluation of reprojection-based fusion methods that employ variance-based transformations (PCA and Factor Analysis) and frequency-domain transforms (Wavelet and Curvelet) to combine RGB and thermal data into a three-channel representation suitable for standard deep learning detectors. All methods are evaluated within a YOLOv8 detection pipeline on two benchmark datasets---KAIST, covering both daytime and nighttime conditions, and LLVIP (nighttime only)---under strict experimental controls that ensure direct comparability with previously established static early fusion baselines. Results reveal that average-based frequency-domain fusion consistently outperforms max-value fusion for deep learning detection tasks when both modalities provide congruent information, a finding that challenges the prevailing assumption in classical image fusion literature. Finally, this work contributes to a growing comparative framework linking static and dynamic fusion families, offering practical guidelines for fusion method selection in real-world multispectral detection scenarios.},
+  note = {Book Chapter},
+  status = {In press}
+}
+
 @incollection{santo2026sparse_conv,
   author = {Santo, Antonio and Gil, Arturo and Valiente, David and Mart{\'i}nez, {\'A}lvaro and Heredia, Enrique},
   editor = {Gini, Giuseppina and Nijmeijer, Henk and Filev, Dimitar},
@@ -123,6 +134,29 @@
 
 
 %% ========================= CONFERENCE PAPERS =============================
+
+%% VISAPP 2027, accepted in Dec. 2026 (camera-ready sent 2026-12-18). Keys as in the thesis
+%% bibliography. When the proceedings are out: add edition, pages and DOI, drop `status`,
+%% and list them in the CVN (cvn_listed), as for the ICINCO entries below.
+@inproceedings{heredia2026misalignconf,
+  author = {Heredia-Aguado, Enrique and Flores, Mar{\'i}a and Cabrera, Juan Jos{\'e} and Valiente, David and Gil, Arturo},
+  title = {How Much Does Misalignment Hurt? Injecting Measured Misalignment into Visible--Thermal Early Fusion to Quantify Its Effect on Detection},
+  booktitle = {Proceedings of the International Conference on Computer Vision Theory and Applications (VISAPP)},
+  year = {2027},
+  publisher = {SciTePress},
+  note = {Conference Paper},
+  status = {In press}
+}
+
+@inproceedings{heredia2027gazepipeline,
+  author = {Heredia-Aguado, Enrique and Cepero Amores, Laura and Rujano, Alejandro and Plaza, Victoria and Aivar, M. Pilar and Valiente, David and Gil, Arturo},
+  title = {A Computer Vision Pipeline for Uncertainty-Aware Gaze-to-Cell Mapping in Mobile Eye Tracking on a Physical Board},
+  booktitle = {Proceedings of the International Conference on Computer Vision Theory and Applications (VISAPP)},
+  year = {2027},
+  publisher = {SciTePress},
+  note = {Conference Paper},
+  status = {In press}
+}
 
 @inproceedings{cea2026eheredia,
   author = {Heredia-Aguado, Enrique and Flores, Mar{\'i}a and Cabrera, Juan Jos{\'e} and Ballesta, M{\'o}nica and Valiente, David and Paya, Luis and Gil, Arturo},
@@ -350,6 +384,15 @@
 %% ================================ POSTERS ================================
 
 
+@misc{cepero2026sepex,
+  author = {Cepero Amores, Laura and Heredia-Aguado, Enrique and Bernardino, Lucía and Moreno, Jose David and Plaza, Victoria and Aivar, M. Pilar},
+  title = {From screens to the real world: contextual learning in visual search},
+  year = {2026},
+  month = {09},
+  howpublished = {XV Conference of the Spanish Society for Experimental Psychology and II Joint SEPEX-BAPS Meeting (SEPEX 2026)},
+  note = {Poster}
+}
+
 @misc{cepero2026cip,
   author = {Cepero Amores, Laura and Heredia-Aguado, Enrique and Bernardino, Lucía and Rujano, Alejandro and Moreno, Jose David and Aivar, Pilar and Plaza, Victoria},
   year = {2026},
@@ -402,6 +445,17 @@
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.20268237},
   url          = {https://enheragu.github.io/mlv-tools},
+  note = {Software},
+}
+
+@software{heredia2026tetera_software,
+  author       = {Heredia-Aguado, Enrique and Rujano, Alejandro and Valiente, David and Gil, Arturo},
+  title        = {tetera: Variance-Aware Evaluation of Machine Learning Models in Python},
+  month        = {dec},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24971686},
+  url          = {https://github.com/enheragu/tetera-py},
   note = {Software},
 }
 

@@ -185,7 +185,7 @@ events:
   institution: "LIDeSIA (<em>Laboratorio de Investigación y Desarrollo de Software e Inteligencia Artificial</em>), <em>Facultad de Ciencias Exactas, Físicas y Naturales</em>, <em>Universidad Nacional de Córdoba</em> (UNC)"
   host: "Laura Díaz Dávila"
   topic: "Argentine Sign Language (LSA) recognition and translation (SeCyT-UNC Consolidar project)"
-  work: "Extension of the LSA-Med dataset with new RGB-D recordings (real depth from an iPhone camera), with a reusable capture protocol and tool; study of 3D depth fusion for sign recognition (ongoing joint work)"
+  work: "Extension of the LSA-Med dataset with new RGB-D recordings (real depth from an iPhone camera), with a reusable capture protocol and tool. Study of 3D depth fusion for sign recognition (ongoing joint work)"
   grant:
     desc: "travel grant of the UMH TECNIT doctoral programme"
     name: "Ayudas y bolsas de viaje para la formación y la difusión de resultados de investigación en el marco del Programa de Doctorado en Tecnologías Industriales y de Telecomunicación"
@@ -236,7 +236,7 @@ events:
   title: "DFKI Bremen"
   institution: "Robotics Innovation Center (RIC) of DFKI (<em>Deutsches Forschungszentrum für Künstliche Intelligenz</em>)"
   host: "Ajish Babu"
-  topic: "sensor integration (multispectral camera), calibration and data acquisition in the ROBDEKON II project"
+  topic: "sensor integration (multispectral camera), calibration, and data acquisition in the ROBDEKON II project"
   work: "Follow-up stay, continuation of the same work"
   grant:
     desc: "UMH international mobility grant"
@@ -299,7 +299,7 @@ events:
   title: "DFKI Bremen"
   institution: "Robotics Innovation Center (RIC) of DFKI (<em>Deutsches Forschungszentrum für Künstliche Intelligenz</em>)"
   host: "Ajish Babu"
-  topic: "sensor integration (multispectral camera), calibration and data acquisition in the ROBDEKON II project"
+  topic: "sensor integration (multispectral camera), calibration, and data acquisition in the ROBDEKON II project"
   grant:
     desc: "Santander–UMH research-stay grant for doctoral students"
     name: "Ayudas Santander-UMH para estancias de investigación nacionales e internacionales para estudiantado de doctorado de la UMH 2025"

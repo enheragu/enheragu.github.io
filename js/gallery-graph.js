@@ -44,6 +44,7 @@ branch_color = colorCycler.next();
 var phd = umh
   .branch({name: "PhD", color: branch_color, commitDefaultOptions: {color: branch_color}})
   .commit({tag: "PhD", message: " "})
+  .commit({message: "[12/2026] · Husky robot making friends", detailId: "phd-husky-friends-2026"})
   .commit({message: "[09–10/2026] · Universidad Nacional de Córdoba (research stay)", detailId: "phd-cordoba-2026"})
   .commit({message: "[07/2026] · AEMCCO Conference", detailId: "phd-aemcco-2026"})
   .commit({message: "[05–07/2026] · DFKI Bremen (2nd research stay)", detailId: "phd-bremen-2026"})
@@ -134,9 +135,9 @@ upm.checkout();
 branch_color = colorCycler.next();
 var hacklab = upm
   .branch({name: "Hacklab", color: branch_color, commitDefaultOptions: {color: branch_color}})
-  .commit({tag: "Hacklab", message: " "})
-  .commit({message: "[12/2015] · Hidalgo & Hacklab Team", detailId: "hidalgo-hacklab-2015"})
-  .commit({message: "[12/2014] · Hacklab Challenge", detailId: "hacklab-challenge-2014"})
+  .commit({tag: "HackLab", message: " "})
+  .commit({message: "[12/2015] · HIDALGO & HackLab Team", detailId: "hidalgo-hacklab-2015"})
+  .commit({message: "[12/2014] · HackLab Challenge", detailId: "hacklab-challenge-2014"})
   .merge(upm, {message: "merge Hacklab", messageFont: C.mergeFont, messageColor: C.mergeColor}).delete();
 
 upm.merge(gallery, {message: "merge UPM", messageFont: C.mergeFont, messageColor: C.mergeColor}).delete();

@@ -2,7 +2,7 @@ name: enheragu cv
 title: Enrique Heredia Aguado
 url: https://enheragu.github.io
 github_repo: enheragu/enheragu.github.io
-description: "Personal website and CV of Enrique Heredia Aguado — Robotics, Computer Vision & AI PhD student at Universidad Miguel Hernández (UMH). Publications, research projects, academic background and photo gallery."
+description: "Personal website and CV of Enrique Heredia Aguado, PhD student in Robotics, Computer Vision & AI at Universidad Miguel Hernández (UMH). Publications, research projects, academic background, and photo gallery."
 author: Enrique Heredia Aguado
 lang: en
 
@@ -18,6 +18,16 @@ google_analytics: G-BQJ3799LQT
 
 # Google Search Console verification
 google_site_verification: vqmYVzG7PKuhZrcDMVyTFQLd9cb-2Wj8dXQfLO5LChA
+
+# Repository files that are not part of the site (Jekyll's own defaults are repeated, because
+# setting this list can replace them)
+exclude:
+  - README.md
+  - run_local_server.sh
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
 
 # Default social-share image (og:image / twitter:image via jekyll-seo-tag)
 defaults:

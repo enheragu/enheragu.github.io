@@ -29,7 +29,7 @@
           gtag('config', '{{ site.google_analytics }}');
         </script>
         {% assign shared_assets_base_ga = site.shared_assets_base | default: '/assets/shared' %}
-        <script src="{{ shared_assets_base_ga }}/consent-banner.js" onerror="this.onerror=null;this.src='https://enheragu.github.io/tool-pages-theme/assets/shared/consent-banner.js';"></script>
+        <script src="{{ shared_assets_base_ga }}/consent-banner.js" onerror="this.onerror=null;this.src='https://enheragu.github.io/assets/shared/consent-banner.js';"></script>
         <script>
           if (window.SharedConsentBanner) { window.SharedConsentBanner.init(); }
         </script>
@@ -120,23 +120,23 @@
 
         <link id="favicon" rel="shortcut icon" type="image/svg+xml" href="{{ '/img/robot.svg' | relative_url }}" />
         {% assign shared_assets_base = site.shared_assets_base | default: '/assets/shared' %}
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/theme-tokens.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/theme-tokens.css';" />
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/base-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/base-primitives.css';" />
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/typography-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/typography-primitives.css';" />
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/cv-nav-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/cv-nav-primitives.css';" />
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/cv-identity-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/cv-identity-primitives.css';" />
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/content-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/content-primitives.css';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/theme-tokens.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/theme-tokens.css';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/base-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/base-primitives.css';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/typography-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/typography-primitives.css';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/cv-nav-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/cv-nav-primitives.css';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/cv-identity-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/cv-identity-primitives.css';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/content-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/content-primitives.css';" />
         <link rel="stylesheet" type="text/css" href="{{ '/css/index.css' | relative_url }}" />
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/modal-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/modal-primitives.css';" />
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/lightbox-stage.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/lightbox-stage.css';" />
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/publication-ui.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/publication-ui.css';" />
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/controls.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/controls.css';" />
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/tools-nav.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/tools-nav.css';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/modal-primitives.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/modal-primitives.css';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/lightbox-stage.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/lightbox-stage.css';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/publication-ui.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/publication-ui.css';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/controls.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/controls.css';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/tools-nav.css" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/tools-nav.css';" />
         {% for stylesheet in page.custom_css %}
         <link rel="stylesheet" type="text/css" href="{{ stylesheet | relative_url }}" />
         {% endfor %}
         {% for stylesheet in page.shared_custom_css %}
-        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/{{ stylesheet }}" onerror="this.onerror=null;this.href='https://enheragu.github.io/tool-pages-theme/assets/shared/{{ stylesheet }}';" />
+        <link rel="stylesheet" type="text/css" href="{{ shared_assets_base }}/{{ stylesheet }}" onerror="this.onerror=null;this.href='https://enheragu.github.io/assets/shared/{{ stylesheet }}';" />
         {% endfor %}
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,8 +159,8 @@
     {% for jsfile in page.custom_js %}
     <script src="{{ jsfile | relative_url }}"></script>
     {% endfor %}
-    <script src="{{ shared_assets_base }}/publication-ui.js" onerror="this.onerror=null;this.src='https://enheragu.github.io/tool-pages-theme/assets/shared/publication-ui.js';"></script>
-    <script src="{{ shared_assets_base }}/ui-core.js" onerror="this.onerror=null;this.src='https://enheragu.github.io/tool-pages-theme/assets/shared/ui-core.js';"></script>
+    <script src="{{ shared_assets_base }}/publication-ui.js" onerror="this.onerror=null;this.src='https://enheragu.github.io/assets/shared/publication-ui.js';"></script>
+    <script src="{{ shared_assets_base }}/ui-core.js" onerror="this.onerror=null;this.src='https://enheragu.github.io/assets/shared/ui-core.js';"></script>
     <script>
     window.ToolsNavConfig = {
       preserveLangParam: false,
@@ -185,7 +185,7 @@
       ]
     };
     </script>
-    <script src="{{ shared_assets_base }}/tools-nav.js" onerror="this.onerror=null;this.src='https://enheragu.github.io/tool-pages-theme/assets/shared/tools-nav.js';"></script>
+    <script src="{{ shared_assets_base }}/tools-nav.js" onerror="this.onerror=null;this.src='https://enheragu.github.io/assets/shared/tools-nav.js';"></script>
     <script src="{{ '/js/cite-widget.js' | relative_url }}"></script>
     <script>
     (function() {

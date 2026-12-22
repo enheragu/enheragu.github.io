@@ -317,7 +317,7 @@ def entries_to_yaml(entries):
             if fields.get('publisher'):
                 lines.append(f"      publisher: {yaml_escape(fields['publisher'])}")
 
-            for field in ['doi', 'url', 'slides', 'pages', 'volume', 'number', 'version', 'keywords']:
+            for field in ['doi', 'url', 'slides', 'pages', 'volume', 'number', 'version', 'keywords', 'status']:
                 if field in fields and fields[field]:
                     lines.append(f"      {field}: {yaml_escape(fields[field])}")
 

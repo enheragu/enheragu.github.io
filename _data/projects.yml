@@ -37,7 +37,7 @@ items:
   group: UMH
   name: "Consolidar SeCyT-UNC"
   title: "Enfoque Integral de la Inteligencia Artificial Aplicada, orientado a Problemas Emergentes"
-  desc: 'Research stay at LIDeSIA, Universidad Nacional de Córdoba (Sep. – Oct. 2026), in its line on Argentine Sign Language (LSA) recognition and translation: extension of the LSA-Med dataset with real-depth RGB-D recordings and study of 3D depth fusion for sign recognition.'
+  desc: 'Research stay at LIDeSIA, Universidad Nacional de Córdoba (Sep. – Oct. 2026), in its research line on Argentine Sign Language (LSA) recognition and translation. Extension of the LSA-Med dataset with real-depth RGB-D recordings and study of 3D depth fusion for sign recognition.'
   link: "https://fcefyn.unc.edu.ar/facultad/secretarias/investigacion-y-desarrollo/laboratorios/laboratorio-de-investigacion-y-desarrollo-de-software-e-inteligencia-artificial-lidesia/"
   link_text: "LIDeSIA"
   panel: false
@@ -86,7 +86,7 @@ items:
 - id: detail-ROBDEKON2
   group: UMH
   name: "ROBDEKON II"
-  desc: 'research stays at DFKI Bremen (Dec. 2025; May – Jul. 2026), contributing to ROBDEKON, the BMBF-funded German competence center developing autonomous, semi-autonomous and teleoperated robots that cooperate with human operators to perform decontamination and dismantling tasks in environments hazardous to humans.'
+  desc: 'research stays at DFKI Bremen (Dec. 2025; May – Jul. 2026), contributing to ROBDEKON, the BMBF-funded German competence center developing autonomous, semi-autonomous, and teleoperated robots that cooperate with human operators to perform decontamination and dismantling tasks in environments hazardous to humans.'
   link: "https://robotik.dfki-bremen.de/en/research/projects/robdekon-ii"
   link_text: "DFKI"
   panel: false
@@ -226,7 +226,7 @@ items:
   from: "2019-03"
   to: "2021-06"
   title: "MOdular Spacecraft Assembly and Reconfiguration"
-  desc: 'In-orbit reconfiguration and servicing for orbital operations: a set of spacecraft modules and a walking manipulator that autonomously reconfigure the functionality, geometry, power and data transfer among the modules. H2020 SRC PERASPERA OG9.'
+  desc: 'In-orbit reconfiguration and servicing for orbital operations: a set of spacecraft modules and a walking manipulator that autonomously reconfigure the functionality, geometry, power, and data transfer among the modules. H2020 SRC PERASPERA OG9.'
   link: "https://cordis.europa.eu/project/id/821996"
   code: "821996"
   cvn:
@@ -249,7 +249,7 @@ items:
   from: "2019-02"
   to: "2021-04"
   title: "Planetary RObots Deployed for Assembly and Construction Tasks"
-  desc: 'Collaborative planetary robotics: extension of the OG2 autonomy capabilities to a multi-agent system, so that a fleet of robots can autonomously execute a representative set of operations to build an ISRU plant. H2020 SRC PERASPERA OG11.'
+  desc: 'Collaborative planetary robotics: extension of the OG2 autonomy capabilities to a multi-agent system, so that a fleet of robots can autonomously execute a representative set of operations to build an in-situ resource utilization (ISRU) plant. H2020 SRC PERASPERA OG11.'
   link: "https://cordis.europa.eu/project/id/821903"
   code: "821903"
   cvn:
@@ -295,7 +295,7 @@ items:
   from: "2018-01"
   to: "2019-01"
   title: "European Robotic goal-oriented autonomous COntroller"
-  desc: 'An advanced and flexible autonomy framework for space with adaptable levels of autonomy, including mission planning, execution and monitoring, together with path planning and trajectory control for both mobile robot bases and robotic arms, among other functionalities. H2020 SRC PERASPERA OG2.'
+  desc: 'An advanced and flexible autonomy framework for space with adaptable levels of autonomy, including mission planning, execution, and monitoring, together with path planning and trajectory control for both mobile robot bases and robotic arms, among other functionalities. H2020 SRC PERASPERA OG2.'
   link: "https://cordis.europa.eu/project/id/730086"
   code: "730086"
   cvn:

@@ -15,7 +15,7 @@ phd:
   institution: "UMH"
   dates: "Nov. 2022 – present"
   directors: "Arturo Gil Aparicio and David Valiente García"
-  thesis_desc: "Thesis on multispectral image fusion (thermal and RGB) and its methodological study through deep learning, extended to multisensor integration including LiDAR."
+  thesis_desc: "Thesis on multispectral (thermal and RGB) image fusion for object detection with deep learning, its reliable evaluation, and multisensor capture with LiDAR."
   cvn:
     level: "Doctorado"        # in progress: goes to the CVN when defended
     programme: "Programa de Doctorado en Tecnologías Industriales y de Telecomunicación (TECNIT)"

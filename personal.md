@@ -1,6 +1,6 @@
 ---
 title: Personal Projects
-description: Personal projects by Enrique Heredia Aguado, including side projects, open-source contributions and hobby engineering work.
+description: Personal projects by Enrique Heredia Aguado, including side projects, open-source contributions, and hobby engineering work.
 layout: default
 permalink: /personal/
 noindex: true

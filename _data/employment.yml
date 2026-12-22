@@ -71,7 +71,7 @@ umh_intern:
   cvn: false                    # not listed in the CVN (Enrique, 2026-11-19)
 gmv:
   role: "Robotics Engineer"
-  org: "GMV · On Board Autonomy Division"
+  org: "GMV · On-Board Autonomy (OBA)"   # unit name as in cvn.contracts below
   start: "2017-02"              # web/short CV: one GMV line from the internship on (Enrique, 2026-11-20)
   end: "2021-10"
   cvn:

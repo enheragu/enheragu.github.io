@@ -216,7 +216,7 @@ custom_css:
         <p class="cvn-note">Mejor importarlas desde ORCID o Scopus (ver arriba); aquí, los datos para completar tras importar.</p>
         {%- assign pub_kinds = "journal,book_chapter" | split: "," %}
         {%- for kind in pub_kinds %}{% assign cat = pubs | where: "type_key", kind | first %}
-        {%- for e in cat.entries %}{% assign c = e.cvn %}
+        {%- for e in cat.entries %}{% if e.status %}{% continue %}{% endif %}{% assign c = e.cvn %}
         {%- assign pos = "" %}{% for a in e.authors %}{% if a contains "Heredia" %}{% assign pos = forloop.index %}{% break %}{% endif %}{% endfor %}
         {%- capture f -%}
         {%- capture au %}{{ e.authors | join: "; " }}{% endcapture %}{% include cvn_f.html k="Autores" v=au -%}
@@ -253,7 +253,7 @@ custom_css:
         <h2>Trabajos presentados en congresos nacionales o internacionales <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         {%- assign conf_kinds = "conference_paper,presentation,poster" | split: "," %}
         {%- for kind in conf_kinds %}{% assign cat = pubs | where: "type_key", kind | first %}
-        {%- for e in cat.entries %}{% assign c = e.cvn %}
+        {%- for e in cat.entries %}{% if e.status %}{% continue %}{% endif %}{% assign c = e.cvn %}
         {%- assign cev = nil %}{% for ev in trav.events %}{% if ev.pubs contains e.key %}{% assign cev = ev %}{% break %}{% endif %}{% endfor %}
         {%- assign cpl = nil %}{% if cev %}{% assign cpl = trav.places | where: "id", cev.place | first %}{% endif %}
         {%- if kind == "presentation" %}{% assign part = "Participativo - Ponencia oral (comunicación oral)" %}{% elsif kind == "poster" %}{% assign part = "Participativo - Póster" %}{% else %}{% assign part = c.participation %}{% endif %}

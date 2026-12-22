@@ -204,6 +204,9 @@ h3.print-entry + h3.print-entry::before { top: 1.5mm; }
 /* …and slightly tighter leading, so the one-line publication record
    (.print-pubsum) fits: the core page is also the one-page CV. */
 .print-page-1 .print-panel { line-height: 1.24; }
+/* Page 2 = Teaching + Publications + Awards and Grants: same leading as page 1, so the
+   group keeps to three pages (at 1.28 the last grant spilled onto a page of its own). */
+.print-page-2 .print-panel { line-height: 1.24; }
 /* Page 3 = Projects + Courses: a dense summary list, slightly tighter leading. */
 .print-page-3 .print-panel { line-height: 1.16; }
 .print-page-3 .print-panel li { margin-bottom: 0.1mm; }

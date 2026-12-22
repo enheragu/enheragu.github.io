@@ -55,6 +55,20 @@
   category_singular: "Book Chapter"
   type_key: "book_chapter"
   entries:
+    - key: "heredia2026reprojection_fusion"
+      title: "A Comparative Evaluation of Reprojection-Based Multispectral Fusion for Deep Learning Detection Under Daytime and Nighttime Conditions"
+      year: 2026
+      authors:
+        - "Enrique Heredia-Aguado"
+        - "Marcos Alfaro-Pérez"
+        - "María Flores"
+        - "Luis Paya"
+        - "David Valiente"
+        - "Arturo Gil"
+      venue: "Informatics in Control, Automation and Robotics"
+      publisher: "Springer"
+      status: "In press"
+
     - key: "santo2026sparse_conv"
       title: "Sparse Convolutional 3D Neural Networks for the Assessment of Environment Traversability"
       year: 2026
@@ -102,6 +116,34 @@
   category_singular: "Conference Paper"
   type_key: "conference_paper"
   entries:
+    - key: "heredia2026misalignconf"
+      title: "How Much Does Misalignment Hurt? Injecting Measured Misalignment into Visible–Thermal Early Fusion to Quantify Its Effect on Detection"
+      year: 2027
+      authors:
+        - "Enrique Heredia-Aguado"
+        - "María Flores"
+        - "Juan José Cabrera"
+        - "David Valiente"
+        - "Arturo Gil"
+      venue: "Proceedings of the International Conference on Computer Vision Theory and Applications (VISAPP)"
+      publisher: "SciTePress"
+      status: "In press"
+
+    - key: "heredia2027gazepipeline"
+      title: "A Computer Vision Pipeline for Uncertainty-Aware Gaze-to-Cell Mapping in Mobile Eye Tracking on a Physical Board"
+      year: 2027
+      authors:
+        - "Enrique Heredia-Aguado"
+        - "Laura Cepero Amores"
+        - "Alejandro Rujano"
+        - "Victoria Plaza"
+        - "M. Pilar Aivar"
+        - "David Valiente"
+        - "Arturo Gil"
+      venue: "Proceedings of the International Conference on Computer Vision Theory and Applications (VISAPP)"
+      publisher: "SciTePress"
+      status: "In press"
+
     - key: "cea2026eheredia"
       title: "Fusión temprana de imágenes multiespectrales mediante técnicas de reproyección para tareas de detección mediante algoritmos profundos: Un estudio comparativo"
       year: 2026
@@ -501,6 +543,18 @@
   category_singular: "Poster"
   type_key: "poster"
   entries:
+    - key: "cepero2026sepex"
+      title: "From screens to the real world: contextual learning in visual search"
+      year: 2026
+      authors:
+        - "Laura Cepero Amores"
+        - "Enrique Heredia-Aguado"
+        - "Lucía Bernardino"
+        - "Jose David Moreno"
+        - "Victoria Plaza"
+        - "M. Pilar Aivar"
+      venue: "XV Conference of the Spanish Society for Experimental Psychology and II Joint SEPEX-BAPS Meeting (SEPEX 2026)"
+
     - key: "cepero2026cip"
       title: "From Screens to the Real World: How context shapes Visual Search"
       year: 2026
@@ -568,6 +622,18 @@
       publisher: "Zenodo"
       doi: "10.5281/zenodo.20268237"
       url: "https://enheragu.github.io/mlv-tools"
+
+    - key: "heredia2026tetera_software"
+      title: "tetera: Variance-Aware Evaluation of Machine Learning Models in Python"
+      year: 2026
+      authors:
+        - "Enrique Heredia-Aguado"
+        - "Alejandro Rujano"
+        - "David Valiente"
+        - "Arturo Gil"
+      publisher: "Zenodo"
+      doi: "10.5281/zenodo.24971686"
+      url: "https://github.com/enheragu/tetera-py"
 
 - category: "Research Data"
   category_singular: "Dataset"

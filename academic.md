@@ -1,6 +1,6 @@
 ---
 title: Academic Work
-description: Academic background of Enrique Heredia Aguado, including teaching and PhD, Master's and Bachelor's studies in robotics, computer vision and AI.
+description: Academic background of Enrique Heredia Aguado, including teaching and PhD, Master's, and Bachelor's studies in robotics, computer vision, and AI.
 layout: default
 permalink: /academic/
 custom_js:

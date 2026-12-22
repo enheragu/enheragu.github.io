@@ -18,6 +18,7 @@
 {% if include.pub.publisher %} {{ include.pub.publisher }}.{% endif %}
 {% if include.pub.volume %} Vol. {{ include.pub.volume }}{% if include.pub.number %}({{ include.pub.number }}){% endif %}.{% endif %}
 {% if include.pub.pages %} pp. {{ include.pub.pages }}.{% endif %}
+{% if include.pub.status %} {{ include.pub.status }}.{% endif %}
 {% if include.pub.version %} Version {{ include.pub.version }}.{% endif %}
 {% include publication_actions.html pub=include.pub %}
 {% if include.pub.slides %} <a class="link-badge" href="{{ include.pub.slides }}" target="_blank" rel="noopener noreferrer">[slides]</a>{% endif %}

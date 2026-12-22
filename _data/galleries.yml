@@ -8,6 +8,84 @@ branches:
 - name: "PhD"
   tag: "PhD"
   campaigns:
+  - id: phd-husky-friends-2026
+    label: "[12/2026] · Husky robot making friends"
+    # Layout: 8 photos + 4 tall tiles = 12 grid cells, so the grid is full with 4, 3
+    # and 2 columns and keeps the story order. Re-check if photos are added or removed.
+    images:
+    - name: 12_2026_phd_husky_dog_night.JPG
+      text: "Husky (dog and robot)."
+      author: Enrique Heredia
+      camera: "iPhone 12 Pro"
+      date: "[12/2026]"
+      layout: tall
+      thumb_position: left center
+    - name: 12_2026_phd_husky_dog.JPG
+      text: "Another dog stops to say hello."
+      author: Enrique Heredia
+      camera: "iPhone 12 Pro"
+      date: "[12/2026]"
+    - name: 12_2026_phd_husky_squirrel_01.JPG
+      text: "Then a squirrel comes over to inspect the bumper."
+      author: Enrique Heredia
+      camera: "iPhone 12 Pro"
+      date: "[12/2026]"
+    - name: 12_2026_phd_husky_squirrel_03.JPG
+      text: "Checking the other side too."
+      author: Enrique Heredia
+      camera: "iPhone 12 Pro"
+      date: "[12/2026]"
+    - name: 12_2026_phd_husky_squirrel_keys.JPG
+      text: "Trying to start it up with the key."
+      author: Enrique Heredia
+      camera: "iPhone 12 Pro"
+      date: "[12/2026]"
+      layout: tall
+      thumb_position: right center
+    - name: 12_2026_phd_husky_squirrel_04.JPG
+      text: "On board, exploring the sensors on the deck."
+      author: Enrique Heredia
+      camera: "iPhone 12 Pro"
+      date: "[12/2026]"
+      layout: tall
+      thumb_position: center top
+    - name: 12_2026_phd_husky_squirrel_06.JPG
+      text: "Climbing up the sensor mast."
+      author: Enrique Heredia
+      camera: "iPhone 12 Pro"
+      date: "[12/2026]"
+      layout: tall
+    - name: 12_2026_phd_husky_squirrel_08.JPG
+      text: "Summit reached, right next to the LiDAR."
+      author: Enrique Heredia
+      camera: "iPhone 12 Pro"
+      date: "[12/2026]"
+      thumb_position: center top
+    # Removed 2026-12-22 to keep the series short (originals kept in img_gallery/originals):
+    # bird: the bird is barely visible in the thumbnail.
+    # - name: 12_2026_phd_husky_bird.JPG
+    #   text: "The bird wanted to see what that was, but it was keeping its distance."
+    #   author: Enrique Heredia
+    #   camera: "iPhone 12 Pro"
+    #   date: "[12/2026]"
+    # squirrel_02: too similar to squirrel_01.
+    # - name: 12_2026_phd_husky_squirrel_02.JPG
+    #   text: "A closer look at the inspection."
+    #   author: Enrique Heredia
+    #   camera: "iPhone 12 Pro"
+    #   date: "[12/2026]"
+    # squirrel_05: same framing as squirrel_06, one second earlier.
+    # - name: 12_2026_phd_husky_squirrel_05.JPG
+    #   text: "Starting the climb up the sensor mast."
+    #   author: Enrique Heredia
+    #   camera: "iPhone 12 Pro"
+    #   date: "[12/2026]"
+    # squirrel_07: wide shot, adds little between squirrel_06 and _08.
+    # - name: 12_2026_phd_husky_squirrel_07.JPG
+    #   text: "Almost at the top."
+    #   author: Enrique Heredia
+    #   camera: "iPhone 12 Pro"
+    #   date: "[12/2026]"
   - id: phd-cordoba-2026
     label: "[09–10/2026] · Universidad Nacional de Córdoba (research stay)"
     images:
@@ -31,7 +109,7 @@ branches:
     label: "[07/2026] · AEMCCO Conference"
     images:
     - name: 07_2026_phd_aemcco_conference.JPG
-      text: "AEMCCO — methodology & outreach award."
+      text: "AEMCCO methodology and outreach award."
       author: " "
       camera: " "
       date: "[07/2026]"
@@ -99,7 +177,7 @@ branches:
     label: "[04/2021] · PROACT"
     images:
     - name: 04_2021_proact_01.jpg
-      text: "Photo of part of PROACT team after the successful remote field test campaign due to COVID-19 restrictions."
+      text: "Part of the PROACT team after the successful field test campaign, held remotely due to COVID-19 restrictions."
       author: " "
       camera: "Screenshot :)"
       date: "[04/2021]"
@@ -136,17 +214,17 @@ branches:
     label: "[07/2020] · Bremen Field Tests"
     images:
     - name: 07_2020_ade_bremen_00.jpg
-      text: DFKI outside installations for testing.
+      text: DFKI outdoor test facilities.
       author: Enrique Heredia
       camera: Phone
       date: "[07/2020]"
     - name: 07_2020_ade_bremen_01.jpg
-      text: Myself with SherpaTT Robot.
+      text: Myself with the SherpaTT robot.
       author: Ricardo Sanchez
       camera: Phone
       date: "[07/2020]"
     - name: 07_2020_ade_gmv_00.jpg
-      text: GMV's Foxizirc Robot prepared for Nuclear Scenario Tests.
+      text: GMV's Foxizirc robot prepared for nuclear scenario tests.
       author: Enrique Heredia
       camera: Phone
       date: "[07/2020]"
@@ -168,7 +246,7 @@ branches:
       camera: " "
       date: "[12/2018]"
     - name: 12_2018_ergo_garam_02.jpg
-      text: SherpaTT Robot in the camp site.
+      text: SherpaTT robot at the campsite.
       author: " "
       camera: Phone
       date: "[12/2018]"
@@ -178,7 +256,7 @@ branches:
       camera: Phone
       date: "[12/2018]"
     - name: 12_2018_ergo_garam_04.jpg
-      text: SherpaTT Robot with Gara Medouar in the background.
+      text: SherpaTT robot with Gara Medouar in the background.
       author: " "
       camera: Phone
       date: "[12/2018]"
@@ -208,7 +286,7 @@ branches:
       camera: " "
       date: "[12/2018]"
     - name: ergo_final_test_shotD2018_346_12_01_23X8_02Y7_99H0_20.png
-      text: Part of ERGO team in Morocco (Gara Medouar) Field Tests.
+      text: Part of the ERGO team at the Morocco (Gara Medouar) field tests.
       author: DFKI Robot SherpaTT
       camera: On board camera
       date: "[12/2018]"
@@ -227,7 +305,7 @@ branches:
       camera: NikonD3100
       date: "[11/2018]"
     - name: 11_2018_ergo_xaluka_02.jpg
-      text: Xaluka Testing Workshop with SherpaTT Robot.
+      text: Xaluka Testing Workshop with the SherpaTT robot.
       author: Enrique Heredia
       camera: Phone
       date: "[11/2018]"
@@ -248,10 +326,10 @@ branches:
       date: "[11/2018]"
 
   - id: ergo-gmv-2018
-    label: "[09/2018] · GMV Lab - Orbital Scenario"
+    label: "[09/2018] · GMV Lab – Orbital Scenario"
     images:
     - name: 08_2018_ergo_gmv_00.jpg
-      text: ERGO Orbital Scenario setup in GMV's platform-art laboratory.
+      text: ERGO orbital scenario setup in GMV's platform-art laboratory.
       author: Enrique Heredia
       camera: Phone
       date: "[09/2018]"
@@ -260,17 +338,17 @@ branches:
     label: "[07/2018] · Bremen Field Tests"
     images:
     - name: 08_2018_ergo_bremen_00.JPG
-      text: DFKI outside installations for testing.
+      text: DFKI outdoor test facilities.
       author: Tobias Stark
       camera: DJI drone
       date: "[07/2018]"
     - name: 08_2018_ergo_bremen_01.JPG
-      text: DFKI outside installations for testing.
+      text: DFKI outdoor test facilities.
       author: Tobias Stark
       camera: DJI drone
       date: "[07/2018]"
     - name: 08_2018_ergo_bremen_02.JPG
-      text: DFKI outside installations for testing.
+      text: DFKI outdoor test facilities.
       author: Tobias Stark
       camera: DJI drone
       date: "[07/2018]"
@@ -282,7 +360,7 @@ branches:
     label: "[05/2018] · Colmenar Field Tests"
     images:
     - name: gotcha_final_test.png
-      text: Part of GOTCHA team in Colmenar Field Tests once field test finished successfully.
+      text: Part of the GOTCHA team at the Colmenar field tests, once they had finished successfully.
       author: ESA Rover RAT
       camera: On board camera
       date: "[05/2018]"
@@ -320,7 +398,7 @@ branches:
   tag: "HIDALGO"
   campaigns:
   - id: hidalgo-hacklab-2015
-    label: "[12/2015] · Hidalgo presentations and Hacklab team"
+    label: "[12/2015] · HIDALGO presentations and HackLab team"
     images:
     - name: 12_2015_hacklab_hidalgo_03.jpg
       text: " "
@@ -348,7 +426,7 @@ branches:
   tag: "HACKLAB"
   campaigns:
   - id: hacklab-challenge-2014
-    label: "[12/2014] · Hacklab challenge"
+    label: "[12/2014] · HackLab challenge"
     images:
     - name: 12_2014_hacklab_challenge_01.jpg
       text: " "
