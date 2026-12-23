@@ -39,7 +39,7 @@
     </p>
     {% endif %}
     {% if te_gallery %}
-    <a class="travel-thumbs" href="{{ '/gallery/' | relative_url }}#{{ te_gallery.id }}" aria-label="Photos: {{ te_gallery.label | escape }}">
+    <a class="travel-thumbs" href="{{ '/gallery/' | relative_url }}#{{ te_gallery.id }}" aria-label="Photos: {{ te_gallery.name | escape }}">
         {% for te_img in te_gallery.images limit: 4 %}
         <img src="{{ site.data.galleries.thumbnailfolder | relative_url }}/{{ te_img.name }}" alt="" loading="lazy"{% if te_img.thumb_position %} style="object-position: {{ te_img.thumb_position }};"{% endif %}>
         {% endfor %}

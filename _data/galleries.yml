@@ -1,15 +1,28 @@
-
-
 imagefolder: /img_gallery
 thumbnailfolder: /img_gallery/Thumbnails
 
-# Branches on the gitgraph (one per project)
+# Branches of the timeline, newest first: the groups, and inside each group its branches, with a box for each campaign.
+#   color:     of the palette, as in cv_sections.yml
+#   campaign:  name + from/to -> its title, "[dates] · name" (_includes/entry_label.html); id -> its address, /gallery/#id
+#   image:     name (file in both folders), text, author, camera, date; optional:
+#     layout:          "tall" (two rows) or "wide" (two columns, for panoramas); one cell without it
+#     thumb_position:  part of the photo that the thumbnail shows (CSS object-position)
+groups:
+- name: UMH
+  color: green
+- name: GMV
+  color: amber
+- name: UPM
+  color: blue
+
 branches:
 - name: "PhD"
-  tag: "PhD"
+  group: UMH
+  color: red
   campaigns:
   - id: phd-husky-friends-2026
-    label: "[12/2026] · Husky robot making friends"
+    name: "Husky robot making friends"
+    from: "2026-12"
     # Layout: 8 photos + 4 tall tiles = 12 grid cells, so the grid is full with 4, 3
     # and 2 columns and keeps the story order. Re-check if photos are added or removed.
     images:
@@ -87,7 +100,9 @@ branches:
     #   camera: "iPhone 12 Pro"
     #   date: "[12/2026]"
   - id: phd-cordoba-2026
-    label: "[09–10/2026] · Universidad Nacional de Córdoba (research stay)"
+    name: "Universidad Nacional de Córdoba (research stay)"
+    from: "2026-09"
+    to: "2026-10"
     images:
     - name: 10_2026_phd_cordoba_capture_session.JPG
       text: "Recording Argentine Sign Language (LSA) data with a sign language interpreter at LIDeSIA, Córdoba."
@@ -106,28 +121,32 @@ branches:
       date: "[10/2026]"
       thumb_position: 80% center
   - id: phd-aemcco-2026
-    label: "[07/2026] · AEMCCO Conference"
+    name: "AEMCCO Conference"
+    from: "2026-07"
     images:
     - name: 07_2026_phd_aemcco_conference.JPG
       text: "AEMCCO methodology and outreach award."
       author: "Alejandro Rujano"
-      camera: "iPone 12 Pro Frontal Camera"
+      camera: "iPhone 12 Pro Frontal Camera"
       date: "[07/2026]"
   - id: phd-bremen-2026
-    label: "[05–07/2026] · DFKI Bremen (2nd research stay)"
+    name: "DFKI Bremen (2nd research stay)"
+    from: "2026-05"
+    to: "2026-07"
     images:
     - name: 07_2026_phd_bremen.JPG
       text: "Research stay at DFKI, Bremen."
       author: "Enrique Heredia"
-      camera: "iPone 12 Pro Frontal Camera"
+      camera: "iPhone 12 Pro Frontal Camera"
       date: "[07/2026]"
     - name: 07_2026_phd_bremen_robot.JPG
       text: "At DFKI, Bremen."
       author: "Enrique Heredia"
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[07/2026]"
   - id: phd-bremen-2025
-    label: "[12/2025] · DFKI Bremen (research stay)"
+    name: "DFKI Bremen (research stay)"
+    from: "2025-12"
     images:
     - name: 12_2025_phd_bremen_experimentalsetup.JPG
       text: "Experimental setup at DFKI, Bremen."
@@ -137,103 +156,117 @@ branches:
     - name: 12_2025_phd_bremen_calibration.webp
       text: "Sensor calibration at DFKI, Bremen."
       author: "Enrique Heredia"
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[12/2025]"
   - id: phd-umh-2025
-    label: "[11/2025] · Robot @ UMH"
+    name: "UMH"
+    from: "2025-11"
     images:
     - name: 11_2025_phd_robot_umh.JPG
       text: "Robot setup at UMH."
       author: "Enrique Heredia"
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[11/2025]"
 
-- name: "UMH"
-  tag: "UMH"
+- name: "M.Sc. Thesis"
+  group: UMH
+  color: amber
   campaigns:
   - id: umh-tfm-2022
-    label: "[06/2022] · M.Sc. Thesis"
+    name: "M.Sc. Thesis"
+    from: "2022-06"
     images:
     - name: 06_2022_umh_01.jpg
       text: "Some improvised setup for those GPS tests."
       author: "Enrique Heredia"
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[06/2022]"
     - name: 06_2022_umh_02.jpg
       text: "Other times there was no setup, just the floor."
       author: "Enrique Heredia"
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[06/2022]"
     - name: 06_2022_umh_03.jpg
       text: "Going for a walk with the newly integrated sensors."
       author: "Enrique Heredia"
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[06/2022]"
 
 - name: "PROACT"
-  tag: "PROACT"
+  group: GMV
+  color: purple
   campaigns:
   - id: proact-2021
-    label: "[04/2021] · PROACT"
+    name: "PROACT"
+    from: "2021-04"
     images:
     - name: 04_2021_proact_01.jpg
+      layout: wide
       text: "Part of the PROACT team after the successful field test campaign, held remotely due to COVID-19 restrictions."
       author: "Enrique Heredia"
       camera: "Screenshot :)"
       date: "[04/2021]"
 
 - name: "ADE"
-  tag: "ADE"
+  group: GMV
+  color: blue
   campaigns:
   - id: ade-bremen-2020-10
-    label: "[10/2020] · Bremen Field Tests (2nd campaign)"
+    name: "Bremen Field Tests (2nd Campaign)"
+    from: "2020-10"
     images:
     - name: 10_2020_ade_bremen_00.jpg
       text: "As usual in field tests, coding happens where it can (in a chair in the middle of... what?)."
       author: Ricardo Sanchez
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[10/2020]"
     - name: 10_2020_ade_bremen_01.jpg
+      layout: wide
       thumb_position: left center
       text: "Wide view of the testing area with the SherpaTT robot."
       author: Enrique Heredia
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[10/2020]"
     - name: 10_2020_ade_bremen_02.jpg
+      layout: wide
       text: "Extra view of the testing area with the SherpaTT robot."
       author: Enrique Heredia
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[10/2020]"
     - name: 10_2020_ade_bremen_03.jpg
       text: "Getting the robot ready for the testing area."
       author: "Enrique Heredia"
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[10/2020]"
 
   - id: ade-bremen-2020-07
-    label: "[07/2020] · Bremen Field Tests"
+    name: "Bremen Field Tests"
+    from: "2020-07"
     images:
     - name: 07_2020_ade_bremen_00.jpg
+      layout: wide
       text: DFKI outdoor test facilities.
       author: Enrique Heredia
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[07/2020]"
     - name: 07_2020_ade_bremen_01.jpg
       text: Myself with the SherpaTT robot.
       author: Ricardo Sanchez
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[07/2020]"
     - name: 07_2020_ade_gmv_00.jpg
       text: GMV's Foxizirc robot prepared for nuclear scenario tests.
       author: Enrique Heredia
-      camera: "iPone 12 Pro"
+      camera: "iPhone 12 Pro"
       date: "[07/2020]"
 
 - name: "ERGO"
-  tag: "ERGO"
+  group: GMV
+  color: red
   campaigns:
   - id: ergo-morocco-2018
-    label: "[12/2018] · Gara Medouar, Morocco"
+    name: "Gara Medouar, Morocco"
+    from: "2018-12"
     images:
     - name: 12_2018_ergo_garam_00.jpg
       text: Testing camp in the desert near Gara Medouar.
@@ -292,7 +325,8 @@ branches:
       date: "[12/2018]"
 
   - id: ergo-xaluka-2018
-    label: "[11/2018] · Xaluka Workshop"
+    name: "Xaluka Workshop"
+    from: "2018-11"
     images:
     - name: 11_2018_ergo_xaluka_00.JPG
       text: Starry night, Xaluka Hotel's roof.
@@ -326,7 +360,8 @@ branches:
       date: "[11/2018]"
 
   - id: ergo-gmv-2018
-    label: "[09/2018] · GMV Lab – Orbital Scenario"
+    name: "GMV Lab – Orbital Scenario"
+    from: "2018-09"
     images:
     - name: 08_2018_ergo_gmv_00.jpg
       text: ERGO orbital scenario setup in GMV's platform-art laboratory.
@@ -335,7 +370,8 @@ branches:
       date: "[09/2018]"
 
   - id: ergo-bremen-2018
-    label: "[07/2018] · Bremen Field Tests"
+    name: "Bremen Field Tests"
+    from: "2018-07"
     images:
     - name: 08_2018_ergo_bremen_00.JPG
       text: DFKI outdoor test facilities.
@@ -354,10 +390,12 @@ branches:
       date: "[07/2018]"
 
 - name: "GOTCHA"
-  tag: "GOTCHA"
+  group: GMV
+  color: green
   campaigns:
   - id: gotcha-colmenar-2018
-    label: "[05/2018] · Colmenar Field Tests"
+    name: "Colmenar Field Tests"
+    from: "2018-05"
     images:
     - name: gotcha_final_test.png
       text: Part of the GOTCHA team at the Colmenar field tests, once they had finished successfully.
@@ -386,7 +424,8 @@ branches:
       date: "[04/2018]"
 
   - id: gotcha-2017
-    label: "[12/2017] · GOTCHA"
+    name: "GOTCHA GMV Marsyard"
+    from: "2017-12"
     images:
     - name: 12_2017_gotcha.jpg
       text: " "
@@ -394,11 +433,18 @@ branches:
       camera: " "
       date: "[12/2017]"
 
-- name: "HIDALGO"
-  tag: "HIDALGO"
+# Placeholder: no photos yet
+- name: "B.Sc. Thesis"
+  group: UPM
+  color: red
+  campaigns: []
+- name: "HackLab"
+  group: UPM
+  color: purple
   campaigns:
   - id: hidalgo-hacklab-2015
-    label: "[12/2015] · HIDALGO presentations and HackLab team"
+    name: "HIDALGO & HackLab Team"
+    from: "2015-12"
     images:
     - name: 12_2015_hacklab_hidalgo_03.jpg
       text: " "
@@ -412,7 +458,6 @@ branches:
       camera: " "
       date: "[12/2015]"
     - name: 12_2015_hacklab_hidalgo_02.jpg
-      layout: none
       text: " "
       author: " "
       camera: " "
@@ -422,11 +467,9 @@ branches:
       author: " "
       camera: " "
       date: "[12/2015]"
-- name: "HACKLAB"
-  tag: "HACKLAB"
-  campaigns:
   - id: hacklab-challenge-2014
-    label: "[12/2014] · HackLab challenge"
+    name: "HackLab Challenge"
+    from: "2014-12"
     images:
     - name: 12_2014_hacklab_challenge_01.jpg
       text: " "

@@ -131,7 +131,7 @@
   function toggleMode(btn) {
     var mode = btn.dataset.mode;
     var on = !state.modes.has(mode);
-    if (!on && state.modes.size === 1) return;
+    if (!on && state.modes.size === 1) { showHint('At least one of the two has to stay on'); return; }
     var next = new Set(state.modes);
     if (on) next.add(mode); else next['delete'](mode);
     state.modes = next;
@@ -169,12 +169,17 @@
     globe.lookAt(newest.place.id, 1100);
   }
 
+  function labelPlay(text) {
+    els.play.title = text;
+    els.play.setAttribute('aria-label', text);
+  }
+
   function stopPlay() {
     if (!playing) return;
     cancelAnimationFrame(playing.raf);
     playing = null;
     els.play.classList.remove('is-playing');
-    els.play.setAttribute('aria-label', 'Play the journey');
+    labelPlay('Play the journey');
   }
 
   function play() {
@@ -182,7 +187,7 @@
     select(null);
     if (globe) { globe.stopSpin(); globe.fit(700); }   // frame everything first
     els.play.classList.add('is-playing');
-    els.play.setAttribute('aria-label', 'Pause');
+    labelPlay('Pause');
     var start = model.monthRange[0] - 1;
     state.month = start;
     update();
@@ -274,10 +279,14 @@
       select(btn.dataset.place, { focus: true, reveal: true, user: true });
     });
   });
-  // Journey folds behind its heading on phones (open by default elsewhere)
-  els.journeyToggle.setAttribute('aria-expanded', String(wide.matches));
+  // Journey folds behind its heading on phones; elsewhere it is always open, so the heading is not a button to press
+  function foldJourney() {
+    els.journeyToggle.disabled = wide.matches;
+    els.journeyToggle.setAttribute('aria-expanded', String(wide.matches));
+  }
+  foldJourney();
+  wide.addEventListener('change', foldJourney);
   els.journeyToggle.addEventListener('click', function () {
-    if (wide.matches) return;
     var open = els.journeyToggle.getAttribute('aria-expanded') !== 'true';
     els.journeyToggle.setAttribute('aria-expanded', String(open));
     updatePadding();

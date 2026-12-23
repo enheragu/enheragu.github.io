@@ -15,7 +15,7 @@
 {% if rdata %}
 <h4>Research Data<span class="web-only"> ({{ rdata.entries | size }})</span></h4>
 <div class="pub-box">
-    <div class="pub-box-scroll sub-scroll">
+    <div class="pub-box-scroll sub-scroll scroll-box">
         {% include pub_list.html type_key="research_data" %}
     </div>
 </div>
@@ -24,7 +24,7 @@
 {% if rcode %}
 <h4>Analysis Code<span class="web-only"> ({{ rcode.entries | size }})</span></h4>
 <div class="pub-box">
-    <div class="pub-box-scroll sub-scroll">
+    <div class="pub-box-scroll sub-scroll scroll-box">
         {% include pub_list.html type_key="analysis_code" %}
     </div>
 </div>

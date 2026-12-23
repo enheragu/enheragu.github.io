@@ -1,0 +1,8 @@
+{%- comment -%} Author, camera and date of a photo of galleries.yml, those it has — usage: {% include photo_credit.html image=image %} {%- endcomment -%}
+{%- assign pc_parts = "" | split: "" -%}
+{%- assign pc_all = "" | split: "" | push: include.image.author | push: include.image.camera | push: include.image.date -%}
+{%- for pc_part in pc_all -%}
+  {%- assign pc_text = pc_part | strip -%}
+  {%- if pc_text != "" -%}{%- assign pc_parts = pc_parts | push: pc_text -%}{%- endif -%}
+{%- endfor -%}
+{{- pc_parts | join: " · " | escape -}}

@@ -1,8 +1,6 @@
 # Single source of truth for the three degrees. Consumed by:
 #   index.md / academic.md / print.md   -> derived "[dates] · degree · institution" label
 #                                           (items there carry `edu: phd|msc|bsc` instead of `label`)
-#   js/index.js & js/academic.js         -> canvas commit text via window.cvLabels
-#                                           (their inline fallback is degree-only)
 #   _cv_sections/* & _academic/* panels  -> thesis (via thesis_key) + directors + PhD thesis_desc
 # Thesis title/year/link stay single-sourced in _data/publications.yml (keyed by thesis_key).
 # cvn: CVN-only fields (never rendered; shown on the /cvn/ page, cvn.md), FECYT values:

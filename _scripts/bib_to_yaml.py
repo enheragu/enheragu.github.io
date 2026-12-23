@@ -105,12 +105,13 @@ def parse_bib(bib_content):
         cite_key = key_match.group(1)
         fields_str = entry_body[key_match.end():]
 
-        fields = parse_fields(fields_str)
+        fields, source = parse_fields(fields_str)
 
         entries.append({
             'type': entry_type,
             'key': cite_key,
-            'fields': fields
+            'fields': fields,
+            'source': source
         })
 
         pos = i
@@ -119,8 +120,9 @@ def parse_bib(bib_content):
 
 
 def parse_fields(fields_str):
-    """Parse BibTeX fields from a string."""
+    """Parse BibTeX fields from a string: their texts, and the same values as they are written in the .bib."""
     fields = {}
+    source = {}
     field_pattern = re.compile(r'\s*(\w[\w-]*)\s*=\s*')
     fpos = 0
 
@@ -163,11 +165,12 @@ def parse_fields(fields_str):
             fpos = vi
 
         fields[field_name] = clean_latex(value.strip())
+        source[field_name] = ' '.join(fields_str[value_start:fpos].split())
 
         while fpos < len(fields_str) and fields_str[fpos] in ' \t\n\r,':
             fpos += 1
 
-    return fields
+    return fields, source
 
 
 def clean_latex(text):
@@ -217,6 +220,30 @@ def format_authors(author_str):
         else:
             formatted.append(author)
     return formatted
+
+
+# Field without which an entry of each type is not a complete reference.
+REQUIRED_FIELDS = {
+    'article': 'journal',
+    'inproceedings': 'booktitle',
+    'incollection': 'booktitle',
+    'mastersthesis': 'school',
+    'phdthesis': 'school',
+}
+
+# Fields of the .bib that are only for this site (and every cvn_*).
+SITE_ONLY_FIELDS = {'note', 'exclude', 'keywords', 'slides', 'abstract'}
+
+
+def citation(entry):
+    """The entry as BibTeX for whoever cites it: as in the .bib, without the fields of this site."""
+    lines = []
+    for name, value in entry['source'].items():
+        if name in SITE_ONLY_FIELDS or name.startswith('cvn_'):
+            continue
+        # "Under review", "In press": standard styles only print it from `note`.
+        lines.append(f"  {'note' if name == 'status' else name} = {value}")
+    return f"@{entry['type']}{{{entry['key']},\n" + ',\n'.join(lines) + '\n}'
 
 
 def yaml_escape(value):
@@ -321,6 +348,9 @@ def entries_to_yaml(entries):
                 if field in fields and fields[field]:
                     lines.append(f"      {field}: {yaml_escape(fields[field])}")
 
+            lines.append("      bibtex: |-")
+            lines += ['        ' + line for line in citation(entry).split('\n')]
+
             # CVN-only fields (cvn_xxx -> cvn: {xxx}), read by the /cvn/ page only.
             cvn = [(k[4:], v) for k, v in fields.items() if k.startswith('cvn_') and v]
             if cvn:
@@ -348,6 +378,10 @@ def main():
         bib_content = f.read()
 
     entries = parse_bib(bib_content)
+    for entry in entries:
+        required = REQUIRED_FIELDS.get(entry['type'])
+        if required and not entry['fields'].get(required):
+            print(f"Warning: @{entry['type']}{{{entry['key']}}} has no `{required}`, its citation will be incomplete")
     yaml_content = entries_to_yaml(entries)
 
     with open(yml_path, 'w', encoding='utf-8') as f:

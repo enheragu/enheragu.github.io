@@ -61,10 +61,13 @@ else
     echo "URL: http://$JEKYLL_HOST:$JEKYLL_PORT"
 fi
 echo "Press Ctrl+C to stop"
+# _config.local.yml (git-ignored) takes the theme from the workspace instead of from GitHub.
+CONFIG="_config.yml"
+[ -f _config.local.yml ] && CONFIG="_config.yml,_config.local.yml"
 LIVERELOAD_PORT="${JEKYLL_LIVERELOAD_PORT:-35729}"
 if ruby -rsocket -e 'port = ARGV[0].to_i; begin; s = TCPServer.new("127.0.0.1", port); s.close; rescue Errno::EADDRINUSE; exit 1; end' "$LIVERELOAD_PORT"; then
-    jekyll serve --livereload --livereload_port "$LIVERELOAD_PORT" --baseurl '' --host "$JEKYLL_HOST" --port "$JEKYLL_PORT"
+    jekyll serve --config "$CONFIG" --livereload --livereload_port "$LIVERELOAD_PORT" --baseurl '' --host "$JEKYLL_HOST" --port "$JEKYLL_PORT"
 else
     echo "LiveReload port $LIVERELOAD_PORT is busy. Starting without live reload..."
-    jekyll serve --baseurl '' --host "$JEKYLL_HOST" --port "$JEKYLL_PORT"
+    jekyll serve --config "$CONFIG" --baseurl '' --host "$JEKYLL_HOST" --port "$JEKYLL_PORT"
 fi

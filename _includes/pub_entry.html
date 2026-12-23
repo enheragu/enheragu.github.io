@@ -1,16 +1,28 @@
 {% comment %}
   Renders ONE publication entry: highlighted authors, (year) + bold title,
   optional venue/publisher/volume/pages/version, and the action chips.
-  Used by pub_list.html (category loops) and thesis_entry.html (single key).
+  Used by pub_list.html (category loops) and pub_box.html (some keys).
   Both published name variants ("Enrique Heredia-Aguado"/"Enrique Heredia")
   are kept as printed in each publication, highlighted via .pub-self.
+  Long author lists: the web shows everyone; the PDF, from nine on, the first six, always with Enrique among them
+  ("A, B, C, D, E, … Enrique Heredia, et al." when the name comes later in the list).
 {% endcomment %}
 {% assign authors_joined = include.pub.authors | join: ", " %}
+{% assign authors_end = "." %}
+{% if page.layout == 'print' and include.pub.authors.size > 8 %}
+  {% assign authors_joined = include.pub.authors | slice: 0, 6 | join: ", " %}
+  {% assign authors_end = ", et al." %}
+  {% unless authors_joined contains "Heredia" %}
+    {% assign authors_joined = include.pub.authors | slice: 0, 5 | join: ", " | append: ", … Enrique Heredia" %}
+    {% assign author_last = include.pub.authors | last %}
+    {% if author_last contains "Heredia" %}{% assign authors_end = "." %}{% endif %}
+  {% endunless %}
+{% endif %}
 {% assign authors_marked = authors_joined
     | replace: 'Enrique Heredia-Aguado', '@@EHA@@'
     | replace: 'Enrique Heredia', '<span class="pub-self">Enrique Heredia</span>'
     | replace: '@@EHA@@', '<span class="pub-self">Enrique Heredia-Aguado</span>' %}
-<cite><small>{{ authors_marked }}. </small></cite>
+<cite><small>{{ authors_marked }}{{ authors_end }} </small></cite>
 {% assign pe_last = include.pub.title | slice: -1 -%}
 <strong>({{ include.pub.year }}). {{ include.pub.title }}</strong>{% unless pe_last == "?" or pe_last == "!" %}.{% endunless %}
 {% if include.pub.thesis_type %} {{ include.pub.thesis_type }},{% endif %}

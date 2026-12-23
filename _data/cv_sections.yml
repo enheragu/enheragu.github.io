@@ -1,8 +1,11 @@
 content_path: _cv_sections
 
-# `group` starts a new top-level section. `label` names each entry (education
-# entries use `edu:` -> _data/education.yml and jobs `job:` -> _data/employment.yml
-# instead, see index.md/academic.md/print.md).
+# `group` starts a new top-level section, a branch of the timeline with its `color`
+# (one of the palette: gray, blue, green, amber, red, purple); the same color in the
+# PDF. `label` names each entry (education entries use `edu:` -> _data/education.yml
+# and jobs `job:` -> _data/employment.yml instead: see _includes/entry_label.html).
+# An entry without a name of its own is the box of its group. `pub_types` adds to the
+# name, on the web, how many publications there are of those types.
 #
 # PRINT-ONLY flags (ignored by the web index/academic pages):
 #   print_page: 1|2|3  -> which PDF page-group the entry renders on.
@@ -15,9 +18,11 @@ content_path: _cv_sections
 items:
 - id: detail-presentation
   group: "About me"
+  color: gray
   print_page: 1
 - id: detail-phd
   group: "Education"
+  color: blue
   edu: phd
   print_page: 1
 - id: detail-mscrobotics
@@ -28,6 +33,7 @@ items:
   print_page: 1
 - id: detail-umh
   group: "Work Experience"
+  color: amber
   job: umh_phd
   print_page: 1
 # Folded into detail-umh (2026-11-18): the research stays and the lectureship
@@ -62,46 +68,60 @@ items:
 # same data is in the UMH panel and /academic/ (_data/teaching.yml).
 - id: detail-teaching
   group: "Teaching"
+  color: purple
   print_page: 2
   print_only: true
 - id: detail-pub-journals
   group: "Publications"
+  color: green
   label: "Journal Articles"
+  pub_types: [journal]
   print_page: 2
 - id: detail-pub-chapters
   label: "Book Chapters"
+  pub_types: [book_chapter]
   print_page: 2
 - id: detail-pub-conferences
   label: "Conference Papers"
+  pub_types: [conference_paper]
   print_page: 2
 - id: detail-pub-preprints
   label: "Preprints"
+  pub_types: [preprint]
   print_page: 2
 # Theses live in the Education panels (with cite actions) — a separate
-# Publications section was redundant. Re-enable here + js/index.js if wanted:
+# Publications section was redundant. Re-enable here if wanted:
 # - id: detail-pub-theses
 #   label: "Theses"
 - id: detail-pub-presentations
   label: "Oral Presentations"
+  pub_types: [presentation]
   print_page: 2
 - id: detail-pub-posters
   label: "Poster Presentations"
+  pub_types: [poster]
   print_page: 2
 - id: detail-pub-software
   label: "Software Tools"
+  pub_types: [software]
   print_page: 2
 - id: detail-pub-replication
   label: "Replication and Transparency"
+  pub_types: [research_data, analysis_code]
   print_page: 2
 - id: detail-awards
   group: "Awards and Grants"
+  color: amber
   print_page: 2
 - id: detail-projects
   group: "Projects"
+  color: red
   print_page: 3
 - id: detail-courses
   group: "Courses and Workshops"
+  color: purple
   print_page: 3
 - id: detail-skills
   group: "Skills"
+  color: blue
   print_page: 1

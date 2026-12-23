@@ -1,8 +1,8 @@
 # Single source of truth for every job/contract. Consumed by:
-#   _includes/job_label.html -> "[dates] · role · org" label for index.md,
-#                               print.md and the canvas (window.cvLabels); items
-#                               in cv_sections.yml carry `job: <key>` (same
-#                               pattern as `edu:` -> education.yml)
+#   _includes/job_label.html -> "[dates] · role · org" title in index.md and
+#                               print.md; items in cv_sections.yml carry
+#                               `job: <key>` (same pattern as `edu:` ->
+#                               education.yml)
 #   cvn.md (/cvn/)           -> CVN "Situación profesional actual" (ongoing)
 #                               and "Cargos y actividades desempeñados con anterioridad"
 #   teaching.yml (`job:`)    -> contract period of a teaching entry

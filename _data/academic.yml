@@ -1,17 +1,25 @@
 content_path: _academic
 
-# Each entry maps to a degree in _data/education.yml via `edu`; academic.md builds
-# the "[dates] · degree · institution" heading + window.cvLabels from there (single
-# source shared with the index page), and js/academic.js reads it via cvLabels.
+# Each entry is a branch of the timeline of /academic/, with its name, its `color` (of the
+# palette, as in cv_sections.yml) and a box. `edu` takes the "[dates] · degree · institution"
+# of _data/education.yml, the same as in the index page (_includes/entry_label.html).
 items:
 # Teaching first (newest activity; reverse-chronological like the CV). Its
 # entries come from _data/teaching.yml. Supervised theses (TFG/TFM/PhD) would
 # go under this branch as their own panel when there are any.
 - id: detail-teaching
+  branch: "Teaching"
+  color: purple
   label: "[2022 – present] · Teaching Assistant & Lecturer · UMH"
 - id: detail-phd
+  branch: "PhD"
+  color: green
   edu: phd
 - id: detail-msc
+  branch: "M.Sc."
+  color: amber
   edu: msc
 - id: detail-bsc
+  branch: "B.Sc."
+  color: red
   edu: bsc

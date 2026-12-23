@@ -2,7 +2,7 @@
    Page-specific styles for travel.md + js/travel/*. The stage is a full-width
    "window to space" (dark in both themes); globe, cards and labels derive from
    the theme palette (--pal-* / --clr-*), so palette changes carry over. Filter
-   colours come from _data/travels.yml (`color`) via --travel-color. */
+   colors come from _data/travels.yml (`color`) via --travel-color. */
 
 /* ---- Compact header: the globe is the page ---- */
 .travel-top {
@@ -15,7 +15,7 @@
   border-bottom: none;
 }
 
-.travel-header .page-header-nav {
+.travel-header .page-nav {
   margin-top: 0.35rem;
 }
 
@@ -220,14 +220,6 @@ body.dark .travel-stage {
   border-radius: 4px;
 }
 
-.travel-stats {
-  margin: 0.4rem 0 0;
-  min-height: 1.2em;
-  font-family: var(--font-mono);
-  font-size: var(--txt-sm-plus, 0.9rem);
-  color: rgba(255, 255, 255, 0.78);
-}
-
 /* ---- Floating cards (controls, place) ---- */
 .travel-float {
   position: absolute;
@@ -312,7 +304,7 @@ body.dark .travel-stage {
   color: var(--text-secondary);
 }
 
-/* Colour dot shared by chips, log and cards */
+/* Color dot shared by chips, log and cards */
 .travel-dot {
   display: inline-block;
   flex: 0 0 auto;
@@ -461,13 +453,13 @@ body.dark .travel-stage {
 
 .travel-drag-hint {
   font-size: var(--txt-xs);
-  color: var(--text-muted);
+  color: color-mix(in oklab, var(--text-muted) 85%, var(--text-primary));
 }
 
 .travel-log-link {
   margin-left: auto;
   font-size: var(--txt-sm);
-  color: var(--accent);
+  color: color-mix(in oklab, var(--accent) 84%, var(--text-primary));
   white-space: nowrap;
 }
 
@@ -571,7 +563,7 @@ body.dark .travel-stage {
   color: var(--text-muted);
 }
 
-/* "Without me" events: diamond dot, same category colour */
+/* "Without me" events: diamond dot, same category color */
 .travel-event-links {
   display: flex;
   flex-wrap: wrap;
@@ -642,7 +634,7 @@ body.dark .travel-stage {
   fill: var(--travel-color);
 }
 
-/* Only "without me": diamond outlined in the category colour */
+/* Only "without me": diamond outlined in the category color */
 .travel-pin-diamond {
   fill: color-mix(in oklab, var(--travel-pin-bg) 90%, transparent);
   stroke: var(--travel-color, var(--text-muted));
@@ -744,8 +736,8 @@ body.dark .travel-stage {
 /* ---- Travel log: the CV's own widgets ----
    Panel look of the CV detail panels + the publication list (pub-list,
    pub-type-badge, link-badge) so this part reads like the rest of the site.
-   The coloured mark keeps the globe legend: disc = I was there, diamond =
-   without me; colour = category. */
+   The colored mark keeps the globe legend: disc = I was there, diamond =
+   without me; color = category. */
 .travel-log-wrap {
   padding-top: 2rem;
 }
@@ -783,7 +775,7 @@ body.dark .travel-stage {
   margin-top: 1.4rem;
 }
 
-/* Legend of the commit shapes (the colour is in each row's badge) */
+/* Legend of the commit shapes (the color is in each row's badge) */
 /* One sentence with the commit shapes in parentheses as the key */
 .travel-log-legend {
   margin: 0.3rem 0 0;
@@ -912,9 +904,9 @@ body.dark .travel-stage {
   color: var(--text-muted);
 }
 
-/* Git-style trunk (same widths as the CV gitgraph: 3px line, 12px commit
+/* Git-style trunk (same widths as the timelines of the CV: 3px line, 12px commit
    with a 2px ring): one continuous line through every visible year, a commit
-   per trip on it. No branches: colour = category, shape = attended or not. */
+   per trip on it. No branches: color = category, shape = attended or not. */
 .travel-log {
   position: relative;
   --trunk-x: 0.55rem;
@@ -1025,6 +1017,7 @@ body.dark .travel-stage {
   .travel-row-head {
     cursor: pointer;
     margin-bottom: 0;
+    padding: 0.55rem 0;
   }
 
   .travel-row-head::after {
@@ -1039,10 +1032,6 @@ body.dark .travel-stage {
 
   .travel-row-head .travel-year {
     margin-left: auto;
-  }
-
-  .travel-journey-row {
-    margin-top: 0.35rem;
   }
 
   .travel-row-head[aria-expanded='false'] + .travel-journey-row {
@@ -1079,7 +1068,7 @@ body.dark .travel-stage {
   }
 
   /* Phones: the year sits above its list, so each year gets its own trunk
-     segment; thinner line and commits, as the CV gitgraph on mobile */
+     segment; thinner line and commits, as the timelines of the CV on mobile */
   .travel-log::before {
     left: calc(var(--trunk-x) - 1px);
     width: 2px;
@@ -1105,7 +1094,7 @@ body.dark .travel-stage {
 
 /* Phones: keep the page nav row clear of the fixed site-menu button */
 @media (max-width: 480px) {
-  .travel-header .page-header-nav {
+  .travel-header .page-nav {
     margin-top: 0.9rem;
   }
 }

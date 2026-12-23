@@ -6,7 +6,7 @@ sitemap: false
 <!--
   Static, linear version of the CV used to generate the downloadable PDF.
   No canvas/JS: section headings come from _data/cv_sections.yml (group/label),
-  the same single source used by the interactive graph on the index page.
+  the same single source used by the timeline of the index page.
   Regenerate the PDF with: .venv/bin/python _scripts/build_cv_pdf.py
 -->
 <header class="print-header">
@@ -47,33 +47,17 @@ sitemap: false
       </div>
     </section>
     {%- endif -%}
-    {%- comment -%} Section colour mirrors SECTION_COLORS in js/index.js so the PDF
-       matches the web (set inline per section — nth-of-type would reset per page). {%- endcomment -%}
-    {%- case item.group -%}
-      {%- when "Education" -%}{%- assign bcolor = "#58a6ff" -%}{%- assign bink = "#0a5cc0" -%}{%- assign btext = "#1f2328" -%}
-      {%- when "Work Experience" -%}{%- assign bcolor = "#d29922" -%}{%- assign bink = "#8a5a00" -%}{%- assign btext = "#1f2328" -%}
-      {%- when "Publications" -%}{%- assign bcolor = "#3fb950" -%}{%- assign bink = "#15803d" -%}{%- assign btext = "#1f2328" -%}
-      {%- when "Awards and Grants" -%}{%- assign bcolor = "#d29922" -%}{%- assign bink = "#8a5a00" -%}{%- assign btext = "#1f2328" -%}
-      {%- when "Projects" -%}{%- assign bcolor = "#f85149" -%}{%- assign bink = "#bf1b2c" -%}{%- assign btext = "#1f2328" -%}
-      {%- when "Teaching" -%}{%- assign bcolor = "#bc8cff" -%}{%- assign bink = "#6639c6" -%}{%- assign btext = "#1f2328" -%}
-      {%- when "Courses and Workshops" -%}{%- assign bcolor = "#bc8cff" -%}{%- assign bink = "#6639c6" -%}{%- assign btext = "#1f2328" -%}
-      {%- when "Skills" -%}{%- assign bcolor = "#58a6ff" -%}{%- assign bink = "#0a5cc0" -%}{%- assign btext = "#1f2328" -%}
-      {%- else -%}{%- assign bcolor = "#57606a" -%}{%- assign bink = "#57606a" -%}{%- assign btext = "#ffffff" -%}
-    {%- endcase -%}
-    <section class="pbranch" style="--branch: {{ bcolor }}; --branch-ink: {{ bink }}; --tag-text: {{ btext }};">
+    <section class="pbranch" style="--branch: var(--pal-{{ item.color }})">
       <h2 class="print-section"><span>{{ item.group }}</span></h2>
       <div class="pbranch-body">
     {%- assign pbranch_open = true -%}
   {%- endif -%}
-      {%- if item.edu or item.job or item.label -%}
-        {%- if item.edu -%}{%- assign e = site.data.education[item.edu] -%}{%- capture label_str -%}[{{ e.dates }}] · {{ e.degree }} · {{ e.institution }}{%- endcapture -%}{%- elsif item.job -%}{%- capture label_str -%}{% include job_label.html key=item.job %}{%- endcapture -%}{%- else -%}{%- assign label_str = item.label -%}{%- endif -%}
-        {%- if label_str contains "]" -%}
-          {%- assign hdate = label_str | split: "]" | first | append: "]" -%}
-          {%- assign hrest = label_str | remove_first: hdate | remove_first: " · " -%}
-          <h3 class="print-entry"><span class="print-date">{{ hdate }}</span>{%- if hrest != "" %} · {{ hrest }}{% endif -%}</h3>
-        {%- else -%}
-          <h3 class="print-entry">{{ label_str }}</h3>
-        {%- endif -%}
+      {%- capture label -%}{% include entry_label.html item=item %}{%- endcapture -%}
+      {%- if label contains "]" -%}
+        {%- assign dates = label | split: "]" | first | append: "]" -%}
+        <h3 class="print-entry"><span class="print-date">{{ dates }}</span>{{ label | remove_first: dates }}</h3>
+      {%- elsif label != "" -%}
+        <h3 class="print-entry">{{ label }}</h3>
       {%- endif -%}
     {%- unless item.print_compact -%}
       <div id="{{ item.id }}" class="print-panel">
@@ -98,68 +82,5 @@ sitemap: false
     // published site instead.
     document.querySelectorAll('a[href^="/"]').forEach(function(a) {
         a.href = '{{ site.url }}' + a.getAttribute('href');
-    });
-
-    // Long author lists: the web shows everyone, but the PDF summarises —
-    // more than MAX authors collapses to the first KEEP (always including
-    // Enrique, re-highlighted) + "et al.".
-    (function() {
-        var MAX_AUTHORS = 8, KEEP = 6;
-        var isSelf = function(a) { return a.indexOf('Heredia') !== -1; };
-        document.querySelectorAll('[data-pub-actions]').forEach(function(s) {
-            var authors = (s.getAttribute('data-pub-authors') || '').split('||').filter(Boolean);
-            if (authors.length <= MAX_AUTHORS) return;
-            var li = s.closest('li');
-            var small = li && li.querySelector('cite small');
-            if (!small) return;
-            var selfIdx = authors.findIndex(isSelf);
-            // Authorship position is sacred: Enrique is always shown, and if
-            // authors before him are omitted, an APA-style ellipsis marks it
-            // ("A, B, …, Enrique Heredia-Aguado, et al.").
-            var shown, ellipsisBeforeSelf = false;
-            if (selfIdx < KEEP) {
-                shown = authors.slice(0, KEEP);
-            } else {
-                shown = authors.slice(0, KEEP - 1).concat(authors[selfIdx]);
-                ellipsisBeforeSelf = true;
-            }
-            var moreAfter = (selfIdx < KEEP) ? (authors.length > KEEP) : (selfIdx < authors.length - 1);
-            small.textContent = '';
-            shown.forEach(function(a, i) {
-                if (i) small.appendChild(document.createTextNode(', '));
-                if (isSelf(a)) {
-                    if (ellipsisBeforeSelf) small.appendChild(document.createTextNode('… '));
-                    var span = document.createElement('span');
-                    span.className = 'pub-self';
-                    span.textContent = a;
-                    small.appendChild(span);
-                } else {
-                    small.appendChild(document.createTextNode(a));
-                }
-            });
-            small.appendChild(document.createTextNode(moreAfter ? ', et al. ' : '. '));
-        });
-    })();
-
-    // Publication actions: render DOI / link as plain anchors (the interactive
-    // widget from publication-ui.js is not loaded in the print version).
-    document.querySelectorAll('[data-pub-actions]').forEach(function(s) {
-        var doi = s.getAttribute('data-pub-doi');
-        var url = s.getAttribute('data-pub-url');
-        var a = document.createElement('a');
-        if (doi) {
-            a.href = 'https://doi.org/' + doi;
-            a.textContent = 'doi:' + doi;
-        } else if (url) {
-            // Skip if the surrounding entry already links this same URL
-            var li = s.closest('li');
-            if (li && li.querySelector('a[href="' + url + '"]')) return;
-            a.href = url;
-            a.textContent = '[link]';
-        } else {
-            return;
-        }
-        a.className = 'link-badge';
-        s.appendChild(a);
     });
 </script>

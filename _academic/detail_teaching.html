@@ -4,7 +4,7 @@ list/chip format as publications (.pub-box / .pub-list / .pub-type-badge) and
 role from the same data. {% endcomment %}
 <p>Courses taught at Universidad Miguel Hernández de Elche (UMH).</p>
 <div class="pub-box">
-    <div class="pub-box-scroll">
+    <div class="pub-box-scroll scroll-box">
         <ul class="pub-list">
             {% for t in site.data.teaching %}
             <li><span class="pub-type-badge">{{ t.role }}</span><strong>{{ t.course }}</strong><span class="teach-meta"> · {{ t.programme }} · {{ t.year }} · {{ t.ects }} ECTS{% if t.type %} ({{ t.type }}){% endif %}</span>{% if t.note %}{% capture t_per %}{% include teaching_period.html t=t %}{% endcapture %}<br><span class="teach-meta">{% if t_per != "" %}{{ t_per }} · {% endif %}{{ t.note }}</span>{% endif %}</li>

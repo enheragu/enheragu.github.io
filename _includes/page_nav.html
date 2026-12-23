@@ -1,17 +1,9 @@
 {% comment %}
-  Mini navigation row for subpage headers — the floating hamburger alone was
-  easy to miss when landing on a subpage. Marks the current page.
-  Usage: {% include page_nav.html %} inside .page-header.
+  Row of links to the pages of the site (`nav` in _config.yml), inside the .page-header of each page: the floating menu
+  alone was easy to miss. Marks the current page.
 {% endcomment %}
-{% assign cur = page.url | replace: 'index.html', '' %}
-<nav class="mini-nav page-header-nav" aria-label="Site pages">
-    <a href="{{ '/' | relative_url }}"{% if cur == '/' %} class="current" aria-current="page"{% endif %}>CV</a>
-    <span class="mini-nav-sep">·</span>
-    <a href="{{ '/projects/' | relative_url }}"{% if cur == '/projects/' %} class="current" aria-current="page"{% endif %}>Research</a>
-    <span class="mini-nav-sep">·</span>
-    <a href="{{ '/academic/' | relative_url }}"{% if cur == '/academic/' %} class="current" aria-current="page"{% endif %}>Academic</a>
-    <span class="mini-nav-sep">·</span>
-    <a href="{{ '/travel/' | relative_url }}"{% if cur == '/travel/' %} class="current" aria-current="page"{% endif %}>Travel</a>
-    <span class="mini-nav-sep">·</span>
-    <a href="{{ '/gallery/' | relative_url }}"{% if cur == '/gallery/' %} class="current" aria-current="page"{% endif %}>Gallery</a>
+<nav class="page-nav" aria-label="Site pages">
+    {%- for item in site.nav %}
+    <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {%- endfor %}
 </nav>

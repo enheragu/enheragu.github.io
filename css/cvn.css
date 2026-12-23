@@ -10,12 +10,12 @@
 .cvn-section { margin-top: 2rem; }
 .cvn-section h2 {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;
-  font-size: var(--txt-md); border-bottom: 1px solid var(--border); padding-bottom: 0.3rem;
+  margin-bottom: 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); font-size: var(--txt-md);
 }
 .cvn-item { margin: 1rem 0 0; }
 .cvn-item h3 { font-size: var(--txt-sm); font-weight: var(--txt-w-semibold); margin: 0 0 0.3rem; }
 
-/* Status tag: "Nuevo" in the accent colour, "En CVN" muted. */
+/* Status tag: "Nuevo" in the accent color, "En CVN" muted. */
 .cvn-tag {
   display: inline-block; padding: 0 0.35rem; margin-right: 0.3rem;
   border: 1px solid var(--accent); border-radius: var(--radius);
@@ -30,8 +30,9 @@
   background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius);
   font-family: var(--font-mono); font-size: var(--txt-xs); line-height: 1.5; color: var(--text-primary);
 }
-.cvn-pend { color: var(--yellow); font-style: italic; }
-.cvn-check { margin: 0.2rem 0 0.4rem; font-size: var(--txt-sm); color: var(--yellow); }
+.cvn-pend, .cvn-check { color: oklch(from var(--yellow) min(l, var(--ink-l)) c h); }
+.cvn-pend { font-style: italic; }
+.cvn-check { margin: 0.2rem 0 0.4rem; font-size: var(--txt-sm); }
 .cvn-src { margin: 0.25rem 0 0; font-size: var(--txt-xs); color: var(--text-muted); overflow-wrap: anywhere; }
 
 .cvn-copy {
@@ -47,10 +48,10 @@
    (_scripts/build_cv_pdf.py prints this page; Ctrl+P gives the same). Only the
    data: no site chrome, status tags, copy buttons, sources, PENDIENTE, «Revisar»
    notes or private fields ([data-private]). Our own look (the CV's section
-   colours via --sec on each .cvn-section), no FECYT branding. */
+   colors via --sec on each .cvn-section), no FECYT branding. */
 .cvn-print-head { display: none; }
 @media print {
-  body > *:not(.cvn-page),
+  body > *:not(main), main > *:not(.cvn-page),
   .cvn-page > .page-header, .cvn-intro, .cvn-copy, .cvn-tag, .cvn-src, .cvn-check,
   .cvn-pend, .cvn-note, [data-private] { display: none !important; }
   body { background: #fff; color: #1f2328; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

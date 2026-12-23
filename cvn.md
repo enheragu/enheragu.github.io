@@ -34,7 +34,7 @@ custom_css:
 {% endcomment %}
 {%- assign pubs = site.data.publications -%}
 {%- assign trav = site.data.travels -%}
-<section class="cvn-page">
+<section class="cvn-page" lang="es">
     <div class="page-header">
         <div class="page-brand-muted">{{ site.title }}</div>
         <h1>CVN import data</h1>

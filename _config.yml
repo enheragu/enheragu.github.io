@@ -6,6 +6,16 @@ description: "Personal website and CV of Enrique Heredia Aguado, PhD student in 
 author: Enrique Heredia Aguado
 lang: en
 
+# Pages of the site: the row of links of each header, the menu, and the structured data
+nav:
+  - { url: /, title: CV }
+  - { url: /projects/, title: Research }
+  - { url: /academic/, title: Academic }
+  # Hidden until the page has content ("Coming soon"):
+  # - { url: /personal/, title: Personal }
+  - { url: /travel/, title: Travel }
+  - { url: /gallery/, title: Gallery }
+
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap

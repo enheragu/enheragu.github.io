@@ -1,0 +1,6 @@
+{%- comment -%} How many publications there are of some types — usage: {% include pub_count.html types=item.pub_types %} (an array of type_key) {%- endcomment -%}
+{%- assign pc_total = 0 -%}
+{%- for pc_cat in site.data.publications -%}
+  {%- if include.types contains pc_cat.type_key -%}{%- assign pc_total = pc_total | plus: pc_cat.entries.size -%}{%- endif -%}
+{%- endfor -%}
+{{- pc_total -}}

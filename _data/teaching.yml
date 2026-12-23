@@ -51,7 +51,7 @@
   ects: "3.6"
   type: "lab sessions"
   job: umh_lecturer
-  note: 'Temporary substitute lecturer, part-time (<i>Profesor Sustituto</i>), in the Dept. of Communications Engineering (Electronics area). <a href="https://portalinvestigacion.umh.es/unidades/41873/detalle" target="_blank" rel="noopener noreferrer">[Dept.]</a>'
+  note: 'Temporary substitute lecturer, part-time (<i>Profesor Sustituto</i>), in the Dept. of Communications Engineering (Electronics area). <a class="link-badge" href="https://portalinvestigacion.umh.es/unidades/41873/detalle" target="_blank" rel="noopener noreferrer">[Dept.]</a>'
   cvn:
     course: "Electrónica General"
     code: "1779"

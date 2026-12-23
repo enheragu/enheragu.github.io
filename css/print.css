@@ -5,10 +5,18 @@
    =================================================================== */
 
 :root {
+  /* Section colors on paper, by the names of the palette of the theme */
+  --pal-gray: #57606a;
+  --pal-blue: #58a6ff;
+  --pal-amber: #d29922;
+  --pal-green: #3fb950;
+  --pal-red: #f85149;
+  --pal-purple: #bc8cff;
+
   --ink: #1f2328;
   --muted: #57606a;
   --line: #d0d7de;
-  --accent: #58a6ff;   /* nocturnal blue — matches the section tags & the gitgraph strips */
+  --accent: #58a6ff;   /* nocturnal blue — matches the section tags & the decorative strips */
   --mono: "JetBrains Mono", "Cascadia Code", Consolas, Menlo, monospace;
 }
 
@@ -89,8 +97,8 @@ a {
 
 /* ===== Section structure — commit rail =====
    A single gray MAIN TRUNK runs down the far left (the .print-cv left border).
-   Every section and every entry is a COMMIT DOT on that trunk, coloured by its
-   section; the section name is a coloured tag. No offset branches or fork/merge
+   Every section and every entry is a COMMIT DOT on that trunk, colored by its
+   section; the section name is a colored tag. No offset branches or fork/merge
    curves — clean and page-break safe. */
 .print-cv {
   --branch: #57606a;
@@ -99,7 +107,7 @@ a {
 }
 
 .pbranch { position: relative; padding-top: 2.4mm; }
-/* Section commit dot on the trunk (coloured by its section) */
+/* Section commit dot on the trunk (colored by its section) */
 .pbranch::before {
   content: "";
   position: absolute;
@@ -159,7 +167,7 @@ h2.print-section > span {
 #detail-teaching .teach-meta { font-size: 8.5pt; }
 #detail-teaching .teach-training { margin-top: 1mm; }
 
-/* Inline subheading label (e.g. "Languages:") — keep the section colour like the
+/* Inline subheading label (e.g. "Languages:") — keep the section color like the
    block h3 subheadings, even though it sits inline. */
 .print-subhead { color: var(--branch, var(--muted)); }
 
@@ -180,7 +188,7 @@ h3.print-entry .print-date {
   font-weight: 600;
   color: var(--branch);
 }
-/* Commit dot on the gray trunk (coloured by its section) */
+/* Commit dot on the gray trunk (colored by its section) */
 h3.print-entry::before {
   content: "";
   position: absolute;
@@ -212,10 +220,8 @@ h3.print-entry + h3.print-entry::before { top: 1.5mm; }
 .print-page-3 .print-panel li { margin-bottom: 0.1mm; }
 .print-page-3 .pbranch { padding-top: 1.6mm; }   /* same as page 1: keeps Projects + Courses on one page */
 
-/* Branch colour per section is set INLINE on each .pbranch by print.md (via
-   --branch), mirroring SECTION_COLORS in js/index.js. It must be inline, not a
-   nth-of-type rule, because the PDF splits into one .print-cv per page-group and
-   nth-of-type would restart the colour sequence on each page. */
+/* The color of each section (--branch) is set inline on each .pbranch by print.md, from `color` in
+   _data/cv_sections.yml: the --pal-* of this file for that name. */
 
 .print-panel {
   padding-bottom: 1mm;
@@ -231,7 +237,7 @@ h3.print-entry + h3.print-entry::before { top: 1.5mm; }
   margin: 2mm 0 0.5mm;
   break-after: avoid;
 }
-/* Panel sub-headings echo the section's branch colour (--branch set per section),
+/* Panel sub-headings echo the section's branch color (--branch set per section),
    matching the web panels — h3 AND h4 ("Publications and References", "Related
    Repositories"…). */
 .print-panel h3,
@@ -305,8 +311,6 @@ h3.print-entry + h3.print-entry::before { top: 1.5mm; }
    navigation links ([more details] / [Check more details]) that jump to another
    page: useless in a standalone PDF (the whole CV is already here), and they
    rendered as stray lines linking back to the website. */
-.mini-nav,
-.cv-contact,
 .web-only {
   display: none;
 }

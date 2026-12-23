@@ -3,7 +3,7 @@
     <a href="https://portalinvestigacion.umh.es/grupos/197771/detalle" target="_blank" rel="noopener noreferrer">ARVC research group</a>.
 </p>
 
-<h3 class="web-only">Research:</h3>
+<h4 class="web-only">Research</h4>
 <ul>
     <li>Multimodal sensor fusion (RGB + Thermal + LiDAR) for deep learning-based object detection.</li>
     <li>Multispectral camera design, calibration, and integration with ROS/ROS 2.</li>
@@ -31,13 +31,13 @@
     <li class="print-only">{% include stay_list.html format="inline" %}</li>
 </ul>
 
-<h3 class="web-only">Teaching ({{ site.data.teaching | size }})</h3>
+<h4 class="web-only">Teaching ({{ site.data.teaching | size }})</h4>
 {% comment %} Data-driven: entries live in _data/teaching.yml (newest first). The
 web shows this full styled list; the PDF folds teaching into the bullets
 above. Reuses the publication list/chip styles (.pub-box-scroll / .pub-list /
 .pub-type-badge). {% endcomment %}
 <div class="pub-box web-only">
-    <div class="pub-box-scroll teach-scroll">
+    <div class="pub-box-scroll sub-scroll scroll-box">
         <ul class="pub-list">
             {% for t in site.data.teaching %}
             <li><span class="pub-type-badge">{{ t.role }}</span><strong>{{ t.course }}</strong><span class="teach-meta"> · {{ t.programme }} · {{ t.year }} · {{ t.ects }} ECTS{% if t.type %} ({{ t.type }}){% endif %}</span></li>
@@ -47,12 +47,12 @@ above. Reuses the publication list/chip styles (.pub-box-scroll / .pub-list /
 </div>
 
 {%- assign stays_n = site.data.travels.events | where: "kind", "stay" | size %}
-<h3 class="web-only">Research stays ({{ stays_n }})</h3>
+<h4 class="web-only">Research stays ({{ stays_n }})</h4>
 {% comment %} Same list/chip format as Teaching. Data: the stay events of
 _data/travels.yml (also on the /travel/ globe); each row links to the full
 record (host, topic, funding) in the /academic/ PhD panel. {% endcomment %}
 <div class="pub-box web-only">
-    <div class="pub-box-scroll teach-scroll">
+    <div class="pub-box-scroll sub-scroll scroll-box">
         {% include stay_list.html format="list" %}
     </div>
 </div>

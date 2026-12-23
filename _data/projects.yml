@@ -1,11 +1,9 @@
 content_path: _projects
 
 # Single source of truth for every project entry.
-#   name + from/to/ongoing  -> derived "[dates] · name" label (date_span.html, plain months), used by:
-#                                * projects.md   -> visually-hidden heading (a11y / Ctrl+F) + window.cvLabels
-#                                * js/projects.js -> canvas commit text (via cvLabels; JS fallback is name-only)
+#   name + from/to/ongoing  -> "[dates] · name", the title of its box in /projects/ (_includes/entry_label.html)
 #   name + dates + title/desc/link -> _cv_sections/detail_projects.html (CV summary list, grouped by `group`)
-#   panel: false            -> summary-only entry (no /projects/ graph node nor _projects/*.html panel)
+#   panel: false            -> summary-only entry (without a box in /projects/ nor a _projects/*.html file)
 #   cv: false               -> contract-only participation (a contract charged to the project,
 #                              no publication or other output of mine): kept for the merits
 #                              (/cvn/ and the full-data PDF, where the contract is the evidence),
@@ -24,13 +22,17 @@ content_path: _projects
 #                              has it); open questions: local _data/cvn_local.yml
 # The rest of the rich /projects/ panels lives in _projects/*.html.
 
+# The branches of /projects/ and the parts of the CV summary. `color`: of the palette, as in cv_sections.yml.
 groups:
 - id: UMH
-  heading: "At UMH (2022–present)"
+  name: "UMH (2022–present)"
+  color: blue
 - id: GMV
-  heading: "At GMV (2017–2021)"
+  name: "GMV (2017–2021)"
+  color: amber
 - id: UPM
-  heading: "At UPM (2012–2018)"
+  name: "UPM (2012–2018)"
+  color: green
 
 items:
 - id: detail-LIDESIA_LSA

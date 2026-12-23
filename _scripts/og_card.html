@@ -128,14 +128,12 @@
     </div>
   </div>
 
-  <!-- Real gitgraph engine (same one used across the site), not a hand-drawn
-       approximation: same curves/dots/theming as the rest of the CV. -->
+  <!-- Real gitgraph engine, not a hand-drawn approximation: the curves and dots
+       that the timelines of the site draw too (css/timeline.css). -->
   <script>localStorage.setItem('theme', 'dark');</script>
-  <script src="../js/gitgraph.1.0.0.min.js"></script>
-  <script src="../js/gitgraph-common.js"></script>
+  <script src="gitgraph.1.0.0.min.js"></script>
   <script>
-    var C = GitGraphCommon;
-    var P = C.palette;
+    var P = { gray: '#6e7681', blue: '#58a6ff', amber: '#d29922', green: '#3fb950', red: '#f85149', purple: '#bc8cff' };
 
     // Tiny helper to cut repetition when spawning branches. Pass an optional
     // `column` to force a branch's level: a higher number sits higher up once

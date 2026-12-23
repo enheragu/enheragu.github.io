@@ -3,7 +3,7 @@
 // sea, land seen through the glass, borders) plus an <svg> overlay for arcs and
 // pins (real DOM: clickable, focusable, styled by CSS). It knows nothing about
 // the page: it is given a view {pins, legs} built by TravelModel and reports pin
-// activation through opts.onSelect(placeId). Colours come from the --globe-*
+// activation through opts.onSelect(placeId). Colors come from the --globe-*
 // tokens in css/travel.css, so it follows the theme (light/dark, palette).
 // TravelGlobe.load() fetches what it needs (d3, topojson, the world) in
 // parallel, so the page can render everything else before it arrives.
@@ -56,20 +56,10 @@
     return worldFetches[res];
   }
 
-  function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-      var el = document.createElement('script');
-      el.src = src;
-      el.onload = resolve;
-      el.onerror = reject;
-      document.head.appendChild(el);
-    });
-  }
-
   function load() {
     fetchWorld('110m');   // starts now, alongside the scripts
     if (root.d3 && root.topojson) return Promise.resolve();
-    return Promise.all(LIBS.map(loadScript));
+    return Promise.all(LIBS.map(root.SharedUiCore.loadScript));
   }
 
   // Small seeded PRNG: the same starfield / sea grain on every load
@@ -591,7 +581,7 @@
           var g = d3.select(this);
           var arc = d3.arc().innerRadius(d.r - DONUT).outerRadius(d.r);
           g.select('.travel-pin-ring').attr('r', d.r + 4);
-          // only "without me": a diamond in the category colour, no donut
+          // only "without me": a diamond in the category color, no donut
           var away = d.count > 0 && d.been === 0;
           var h = d.r * 1.2;
           g.select('.travel-pin-disc').attr('r', away ? 0 : d.r);
@@ -679,7 +669,7 @@
       return loading[res];
     }
 
-    // Repaint with fresh colours when the theme changes
+    // Repaint with fresh colors when the theme changes
     function themeChanged() { colors = null; paint(); }
     new MutationObserver(themeChanged)
       .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });

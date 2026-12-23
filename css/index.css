@@ -1,4 +1,5 @@
-/* ===== RESET & BASE ===== */
+/* Styles of every page of the CV. The timelines are in timeline.css, and travel.css and cvn.css are of one page. */
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -6,14 +7,12 @@
 }
 
 :root {
-  /* Reuse shared theme tokens as the single source of truth. */
+  /* Names of the CV for the tokens of the theme (theme-tokens.css), where every color is defined. */
   --bg-primary: var(--clr-bg);
   --bg-secondary: var(--clr-surface);
   --bg-tertiary: var(--clr-chart-bg);
   --text-primary: var(--clr-text);
-  /* Softer than before (was 72% text): panel prose at full brightness over
-     the dark bg read as harsh/high-contrast. */
-  --text-secondary: color-mix(in oklab, var(--clr-text) 55%, var(--clr-muted));
+  --text-secondary: color-mix(in oklab, var(--clr-text) 55%, var(--clr-muted));   /* softer, for long texts */
   --text-muted: var(--clr-muted);
   --accent: var(--clr-primary);
   --accent-hover: var(--clr-primary-h);
@@ -25,24 +24,229 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
   --radius: 6px;
+
+  --page-side: 5rem;   /* space at both sides of the page */
 }
 
-/* Light-mode accent contrast is handled by the THEME (light-luminance
-   --pal-blue/--pal-purple in theme-tokens.css) — single brand source, no
-   local redefinitions here. */
+/* ===== BASE ===== */
+body {
+  font-family: var(--font-sans);
+  font-size: var(--txt-ui);
+  line-height: var(--txt-lh-relaxed);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+}
 
-/* ===== WIP BANNER ===== */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+a:hover,
+a:focus {
+  color: var(--accent-hover);
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Only for the PDF (condensed summaries); .web-only is its counterpart, hidden by print.css. */
+.print-only {
+  display: none;
+}
+
+/* ===== PAGE ===== */
+.page-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem var(--page-side) 2rem;
+}
+
+.site-footer {
+  width: calc(min(100%, 1200px) - 2 * var(--page-side));
+  margin: 1rem auto 0;
+  padding: 1rem 0 0.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--txt-xs);
+  letter-spacing: 0.03em;
+  text-align: right;
+}
+
+/* ===== HEADER OF THE PAGES ===== */
+.page-header {
+  margin-bottom: 1rem;
+  padding: 0.4rem 0 0.8rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.page-header h1 {
+  margin: 0.5em 0 0.15rem;
+  font-size: var(--txt-2xl);
+  font-weight: var(--txt-w-bold);
+  letter-spacing: -0.02em;
+  line-height: var(--txt-lh-heading);
+}
+
+.page-brand-muted {
+  margin-bottom: 0.2rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--txt-sm);
+  font-weight: var(--txt-w-medium);
+  letter-spacing: 0.03em;
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--txt-sm-plus);
+  letter-spacing: 0.03em;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+}
+
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.social-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.social-links svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* Links to the pages of the site (page_nav.html) */
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--txt-sm);
+}
+
+.page-nav a {
+  position: relative;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-tertiary);
+  transition: all 0.15s;
+}
+
+.page-nav a:hover {
+  background: var(--border);
+}
+
+.page-nav a[aria-current] {
+  color: var(--text-primary);
+  pointer-events: none;
+}
+
+.page-nav a + a::before {
+  content: '·';
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  transform: translateX(50%);
+  color: var(--text-muted);
+}
+
+/* ===== MENU =====
+   The last group, "CV downloads" (ToolsNavConfig in _layouts/default.html), stays at the bottom of the panel as small
+   chips like those of the header, so it does not compete with the list of pages. */
+.nav-menu {
+  height: 100dvh;   /* the 100vh of the theme can go under the address bar of a phone, and with it these chips */
+}
+
+.nav-menu-group--titled:last-child {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+.nav-menu-group--titled:last-child .nav-menu-group-title {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: var(--txt-xs);
+}
+
+.nav-menu .nav-menu-group--titled:last-child .nav-menu-item {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-tertiary);
+  color: var(--accent);
+  font-size: var(--txt-sm);
+}
+
+.nav-menu .nav-menu-group--titled:last-child .nav-menu-item:hover {
+  background: var(--border);
+  color: var(--accent-hover);
+}
+
+.nav-menu .nav-menu-group--titled:last-child .nav-menu-item.active {
+  border-color: var(--accent);
+}
+
+/* ===== NOTICES ===== */
 .wip-banner {
   display: flex;
   align-items: center;
   gap: 0.65rem;
   margin: 0.75rem 0 1.25rem;
   padding: 0.75rem 1.25rem;
-  background: color-mix(in oklab, var(--yellow) 7%, var(--bg-secondary));
   border: 1.5px solid var(--yellow);
   border-radius: var(--radius);
+  background: color-mix(in oklab, var(--yellow) 7%, var(--bg-secondary));
   box-shadow: var(--shadow);
-  color: var(--yellow);
+  color: var(--clr-status-warning);
   font-family: var(--font-mono);
   font-size: var(--txt-md);
   font-weight: var(--txt-w-semibold);
@@ -54,8 +258,212 @@
   height: 1rem;
 }
 
-/* ===== QUICK FACTS (About panel) =====
-   Pills with a commit-dot in a branch color, echoing the graph. */
+.page-empty {
+  margin-top: 3rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--txt-sm-plus);
+  text-align: center;
+}
+
+/* When the mail icon copies the address (site.js) */
+.mail-toast {
+  position: fixed;
+  z-index: 200;
+  bottom: 1.5rem;
+  left: 50%;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow);
+  font-family: var(--font-mono);
+  font-size: var(--txt-sm);
+  pointer-events: none;
+  translate: -50% 0;
+  animation: mail-toast 2.8s ease both;
+}
+
+@keyframes mail-toast {
+  0%, 100% { opacity: 0; transform: translateY(0.5rem); }
+  12%, 85% { opacity: 1; transform: none; }
+}
+
+/* The address at the end of the timeline: drawn here, so that it is not a text of the page. */
+.obf-mail--drawn::before {
+  content: attr(data-u) '@' attr(data-d);
+}
+
+/* 404: the robot of the site and what it thinks */
+.not-found {
+  position: relative;
+  width: min(360px, 100%);
+  margin: 2rem auto 0;
+}
+
+.not-found-thought {
+  display: block;
+  width: 58%;
+}
+
+.not-found-robot {
+  display: block;
+  width: 64%;
+  margin: -12% 0 0 36%;
+}
+
+[data-theme='dark'] .not-found-thought {
+  filter: invert(1);
+}
+
+/* ===== BOXES THAT SCROLL =====
+   With a thin bar, and a shade at the edge behind which there is more content: two covers that move with the content
+   hide it at the first and at the last line. The height is set by each box. */
+.scroll-box {
+  --edge: color-mix(in oklab, var(--clr-text) 26%, transparent);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--text-secondary) 40%, transparent) transparent;
+  background:
+    linear-gradient(var(--bg-secondary) 40%, transparent) top / 100% 2rem no-repeat local,
+    linear-gradient(transparent, var(--bg-secondary) 60%) bottom / 100% 2rem no-repeat local,
+    radial-gradient(farthest-side at 50% 0, var(--edge), transparent) top / 100% 0.8rem no-repeat,
+    radial-gradient(farthest-side at 50% 100%, var(--edge), transparent) bottom / 100% 0.8rem no-repeat,
+    var(--bg-secondary);
+}
+
+/* The index shows a part of each long box; the other pages show them whole. */
+.timeline--index {
+  --box-max: 400px;
+}
+
+/* With two lists that scroll inside, the box needs more so that only the lists do. */
+#detail-umh,
+#detail-pub-replication,
+#detail-awards {
+  --box-max: 520px;
+}
+
+#detail-presentation {
+  --box-max: none;
+}
+
+.timeline-box {
+  max-height: var(--box-max);
+}
+
+/* ===== LISTS IN THE BOXES =====
+   Publications, teaching, and stays: .pub-list, .pub-type-badge, and .link-badge are of the theme (publication-ui.css). */
+.pub-box,
+.repo-box {
+  margin-top: 0.5rem;
+}
+
+.pub-box-scroll {
+  max-height: 260px;
+  padding-right: 0.2rem;
+}
+
+/* A shorter list, in a box with two of them: two entries and a part of the next one. */
+.sub-scroll {
+  max-height: 8rem;
+}
+
+.pub-box .pub-type-badge {
+  font-size: var(--txt-2xs);
+  font-weight: var(--txt-w-medium);
+}
+
+.pub-self {
+  font-weight: inherit;
+}
+
+.teach-meta {
+  color: var(--text-secondary);
+  font-size: var(--txt-sm);
+}
+
+/* Stays: the whole row goes to the full record in /academic/. */
+.stay-row {
+  display: block;
+  color: inherit;
+}
+
+.stay-row-go {
+  margin-left: 0.4rem;
+  color: var(--text-muted);
+  transition: color 0.15s;
+}
+
+.stay-row:is(:hover, :focus-visible) .stay-row-go {
+  color: var(--accent);
+}
+
+/* ===== REPOSITORIES (repo_card.html) ===== */
+.repo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(232px, 100%), 1fr));
+  gap: 0.56rem;
+  max-height: 300px;
+  padding: 0.55rem 0.45rem;   /* room for the shadow of a card */
+}
+
+.repo-card {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 0.62rem 0.64rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow);
+  color: var(--text-muted);
+  font-size: var(--txt-xs);
+  line-height: var(--txt-lh-tight);
+  transition: border-color 0.12s, transform 0.12s;
+}
+
+.repo-card:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  color: var(--text-muted);
+  transform: translateY(-1px);
+}
+
+.repo-name {
+  color: var(--text-primary);
+  font-size: var(--txt-sm);
+  font-weight: var(--txt-w-semibold);
+  overflow-wrap: anywhere;
+}
+
+.repo-icon {
+  width: 15px;
+  height: 15px;
+  margin-right: 0.35rem;
+  color: var(--accent);
+  fill: currentColor;
+  vertical-align: -0.2em;
+}
+
+.repo-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.repo-meta {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.repo-card span:empty {
+  display: none;
+}
+
+/* ===== QUICK FACTS (About me) =====
+   Pills with a point in the color of a branch, like those of the timeline. */
 .cv-facts {
   display: flex;
   flex-wrap: wrap;
@@ -68,9 +476,9 @@
   align-items: center;
   gap: 0.38rem;
   padding: 0.16rem 0.6rem 0.16rem 0.5rem;
-  border: 1px solid color-mix(in oklab, var(--fact-tone, var(--accent)) 30%, var(--border));
+  border: 1px solid color-mix(in oklab, var(--fact-tone) 30%, var(--border));
   border-radius: 999px;
-  background: color-mix(in oklab, var(--fact-tone, var(--accent)) 6%, var(--bg-primary));
+  background: color-mix(in oklab, var(--fact-tone) 6%, var(--bg-primary));
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: var(--txt-sm);
@@ -78,13 +486,12 @@
 }
 
 .cv-fact::before {
-  content: "";
+  content: '';
   width: 0.44rem;
   height: 0.44rem;
   border-radius: 50%;
-  background: var(--fact-tone, var(--accent));
-  box-shadow: 0 0 0 2px color-mix(in oklab, var(--fact-tone, var(--accent)) 22%, transparent);
-  flex-shrink: 0;
+  background: var(--fact-tone);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--fact-tone) 22%, transparent);
 }
 
 .cv-fact--blue   { --fact-tone: var(--accent); }
@@ -92,489 +499,68 @@
 .cv-fact--amber  { --fact-tone: var(--yellow); }
 .cv-fact--purple { --fact-tone: var(--purple); }
 
-.cv-contact {
-  font-family: var(--font-mono);
-  font-size: var(--txt-sm);
-}
-
-/* Teaching + Research stays (Work panel) and the /academic/ Teaching panel reuse
-   the publication list/chip styles (.pub-box-scroll / .pub-list /
-   .pub-type-badge — see detail_umh.html) for coherence and to avoid duplicated
-   CSS; only the muted, compact one-line meta is teaching-specific. */
-.teach-meta { color: var(--text-secondary); font-size: var(--txt-sm); }
-
-/* The Work panel caps at 400px (see .gitgraph-detail): with the intro + Research
-   list above it, the teaching list would push the panel over that cap, so the
-   WHOLE panel scrolled instead of the list. A tighter cap than the 260px
-   publication default keeps the slider contained WITHIN the teaching list
-   (like publications), leaving intro + Research static. Tune the height here.
-   `.sub-scroll` is the generic name of the same capped sub-list (Replication
-   and Transparency: Research Data / Analysis Code, two lines per entry → two
-   entries plus a peek of the next one). */
-.pub-box-scroll.teach-scroll,
-.pub-box-scroll.sub-scroll { max-height: 8rem; }
-
-/* Research stays (same capped list) sit under Teaching, so the Work panel needs
-   more than the 400px panel cap or the WHOLE panel scrolls again. Both lists
-   are capped (.teach-scroll), so the panel stays bounded; the graph measures
-   panel heights, so commits re-space themselves. Phones keep their own
-   !important cap (RESPONSIVE section). Replication and Transparency has the
-   same shape (intro + two capped lists) and the same need, and so does Awards
-   and Grants (two capped lists). */
-#detail-umh,
-#detail-pub-replication,
-#detail-awards { max-height: 520px; }
-
-/* Research stays rows: the whole row links to the full record in /academic/
-   (no [more details] chip); a quiet arrow hints it, as in the /travel/ log.
-   Undoes the chip look that .pub-list li a gets from publication-ui.css. */
-.pub-list li a.stay-row {
-  display: block;
-  height: auto;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  font: inherit;
-  line-height: inherit;
-  color: inherit;
-  text-decoration: none;
-}
-.pub-list li a.stay-row:hover,
-.pub-list li a.stay-row:focus-visible {
-  background: none;
-  color: inherit;
-}
-.stay-row-go {
-  margin-left: 0.4rem;
-  color: var(--text-muted);
-  transition: color 0.15s;
-}
-.pub-list li a.stay-row:hover .stay-row-go,
-.pub-list li a.stay-row:focus-visible .stay-row-go {
-  color: var(--accent);
-}
-
-/* Elements meant only for the printable PDF (e.g. condensed summaries) are hidden
-   on the web; print.css does not load here, so they show in the PDF by default.
-   Counterpart of `.web-only` (which print.css hides). */
-.print-only { display: none; }
-
-/* Toast shown when the mail icon copies the address */
-.mail-toast {
-  position: fixed;
-  bottom: 1.5rem;
-  left: 50%;
-  transform: translateX(-50%) translateY(0.5rem);
-  padding: 0.55rem 1.1rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: var(--txt-sm);
-  box-shadow: var(--shadow);
-  opacity: 0;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  z-index: 200;
-  pointer-events: none;
-}
-
-.mail-toast.visible {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* ===== MAIN LAYOUT ===== */
-section {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0.5rem 5rem 2rem;
-  position: relative;
-}
-
-/* Reserve initial space on desktop to avoid first-load large layout shifts */
-.gitgraph-page {
-  min-height: 3200px;
-}
-
-/* ===== GIT GRAPH SECTION ===== */
-.gitgraph-container {
-  overflow-x: auto;
-}
-
-#gitGraph {
-  display: block;
-  margin: 0;
-}
-
-/* ===== DETAIL PANELS ===== */
-.gitgraph-detail {
-  position: absolute;
-  padding: 1rem 1.5rem;
-  text-align: left;
-  right: 5rem;
-  max-height: 400px;
-  overflow-y: auto;
-  display: none;
-  /* --txt-md (~14.7px): one step below the 16px default — GitHub-density
-     prose, and keeps the 15px bold commit headings above the body text. */
-  font-size: var(--txt-md);
-  line-height: 1.6;
-  color: var(--text-primary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  z-index: 10;
-  margin-bottom: 20px;
-}
-
-/* ===== SUBTLE SCROLLBARS (all scrollable areas of the CV) =====
-   Default scrollbars differ a lot between engines (chunky in Firefox, overlay
-   in WebKit) — so they are NOT consistent across browsers unless styled. One
-   rule for every scroll container (the panels/graph on the CV page AND the
-   pub/repo scroll boxes on the Projects & Academic pages, which used to show
-   the OS default — hence the "thicker on some pages" mismatch). Thin, rounded,
-   semi-transparent thumb in the muted tone (themed via tokens). */
-.gitgraph-detail,
-.gitgraph-container,
-.pub-box-scroll,
-.repo-box-scroll {
-  scrollbar-width: thin;                                 /* Firefox */
-  scrollbar-color: color-mix(in oklab, var(--text-secondary) 40%, transparent) transparent;
-}
-.gitgraph-detail::-webkit-scrollbar,
-.gitgraph-container::-webkit-scrollbar,
-.pub-box-scroll::-webkit-scrollbar,
-.repo-box-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
-.gitgraph-detail::-webkit-scrollbar-track,
-.gitgraph-container::-webkit-scrollbar-track,
-.pub-box-scroll::-webkit-scrollbar-track,
-.repo-box-scroll::-webkit-scrollbar-track { background: transparent; }
-.gitgraph-detail::-webkit-scrollbar-thumb,
-.gitgraph-container::-webkit-scrollbar-thumb,
-.pub-box-scroll::-webkit-scrollbar-thumb,
-.repo-box-scroll::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--text-secondary) 38%, transparent);
-  border-radius: 999px;
-  border: 2px solid transparent;                         /* inset the thumb */
-  background-clip: padding-box;
-}
-.gitgraph-detail:hover::-webkit-scrollbar-thumb,
-.gitgraph-container:hover::-webkit-scrollbar-thumb,
-.pub-box-scroll:hover::-webkit-scrollbar-thumb,
-.repo-box-scroll:hover::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--text-secondary) 60%, transparent);
-}
-
-.gitgraph-detail.cite-widget-host-active {
-  z-index: 80;
-}
-
-/* ===== COLLAPSIBLE PANELS ===== */
-/* Everything except the toggle button and hidden headings is hidden while
-   collapsed; the relayout observers adapt the graph to the reduced height. */
-.gitgraph-detail.collapsed > *:not(.collapse-toggle):not(.visually-hidden) {
-  display: none;
-}
-
-.collapse-toggle {
-  display: inline-block;
-  margin-bottom: 0.25rem;
-  padding: 0.15rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: var(--txt-sm);
-  cursor: pointer;
-}
-
-.collapse-toggle:hover {
-  border-color: var(--accent);
-  color: var(--accent-hover);
-}
-
-/* The About panel always shows its full content (no inner scroll):
-   it holds the quick facts, contact and mini-nav. */
-#detail-presentation {
-  max-height: none;
-  overflow-y: visible;
-}
-
-.gitgraph-detail h3,
-.gitgraph-detail h4 {
-  color: var(--text-muted);
-}
-
-/* Audit fix: default h3 rendered at 18.7px inside panels ("At UMH…"), a big
-   jump vs the equivalent h4 headers (14.7px). One step above prose instead. */
-.gitgraph-detail h3 {
-  font-size: var(--txt-lg);
-}
-/* Panel sub-headings echo their section's branch colour (--branch, set per panel
-   by tintPanels in gitgraph-common), so headings match the graph on every page —
-   h3 AND h4 ("Publications and References", "Related Repositories"…). Falls back
-   to muted. */
-.gitgraph-detail h3,
-.gitgraph-detail h4 {
-  color: var(--branch, var(--text-muted));
-}
-/* The shared publication-ui.css colours .pub-box/.repo-box h4 ("Publications and
-   References", "Related Repositories") with --accent; on the CV's gitgraph pages
-   override it (higher specificity) so they follow their section's branch too. */
-.gitgraph-detail .pub-box h4,
-.gitgraph-detail .repo-box h4 {
-  color: var(--branch, var(--accent, var(--text-muted)));
-}
-
-.gitgraph-detail strong {
-  color: var(--text-primary);
-}
-
-.gitgraph-detail p {
-  color: var(--text-secondary);
-  margin-bottom: 0.5rem;
-}
-
-
-.gitgraph-detail ul {
-  padding-left: 1.2rem;
-  margin-bottom: 0.5rem;
-}
-
-.gitgraph-detail li {
-  color: var(--text-secondary);
-  margin-bottom: 0.3rem;
-}
-
-.gitgraph-detail cite {
-  color: var(--text-muted);
-  font-style: normal;
-}
-
-/* Audit fix: category chips in pub boxes (JOURNAL ARTICLES…) rendered
-   12px + uppercase + semibold + accent — visually louder than the 13.3px
-   authors they label. One size down and calmer weight. */
-.pub-box .pub-type-badge {
-  font-size: var(--txt-2xs);
-  font-weight: 500;
-}
-
-/* Own name highlighted inside publication author lists — regular weight in
-   the primary text color: it stands out from the muted co-authors by
-   luminance alone, without competing with bold titles (too heavy) or looking
-   like a link (accent blue). The .gitgraph-detail variant outweighs the
-   `.gitgraph-detail cite` color rule. */
-.pub-self,
-.gitgraph-detail .pub-self {
-  color: var(--text-primary);
-  font-weight: inherit;
-}
-
-.gitgraph-detail a {
-  color: var(--accent);
-}
-
-.gitgraph-detail a:not(.link-badge):not(.pub-action-link):hover {
-  color: var(--accent-hover);
-}
-
-/* Publication and repository UI styles are provided by shared publication-ui.css. */
-
-/* Scrollable repo-card area (same pattern as .pub-box-scroll for pub lists:
-   the "Related Repositories (N)" heading stays outside the scroll). */
-.repo-box-scroll {
-  max-height: 300px;
-  overflow-y: auto;
-  /* Inner padding so the repo-card hover (translateY(-1px) + box-shadow) has
-     room inside the scroll box instead of being clipped at its edges — the
-     clip was most visible on the FIRST row, cut off by the top edge. */
-  padding: 0.55rem 0.45rem;
-}
-
-/* ===== EXPANDED PANELS (project/academic pages — full content on desktop) ===== */
-.expanded-panels .gitgraph-detail {
-  max-height: none;
-  overflow-y: visible;
-}
-
-/* ===== TOOLTIP ===== */
-.gitgraph-tooltip {
-  position: absolute;
-  margin-top: -15px;
-  margin-left: 25px;
-  padding: 8px 12px;
-  border-radius: var(--radius);
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
-  border: 1px solid var(--border);
-  text-align: center;
-  font-size: var(--txt-xs);
-  font-family: var(--font-mono);
-  line-height: 1.4;
-  box-shadow: var(--shadow);
-}
-
-.gitgraph-tooltip:after {
-  position: absolute;
-  top: 10px;
-  left: -18px;
-  width: 0;
-  height: 0;
-  border-width: 10px;
-  border-style: solid;
-  border-color: transparent;
-  border-right-color: var(--bg-tertiary);
-  content: "";
-}
-
-/* Navigation menu styles are provided by shared tools-nav.css */
-
-/* Subpage header nav (include page_nav.html): centered under the subtitle */
-.page-header-nav {
-  justify-content: center;
-  margin-top: 0.6rem;
-}
-
-.page-header-nav a.current {
-  color: var(--text-primary);
-  pointer-events: none;
-}
-
-/* Phones: keep the five pages on one line (tighter chips, no separators) */
-@media screen and (max-width: 480px) {
-  .page-header-nav {
-    gap: 0.25rem;
-  }
-
-  .page-header-nav .mini-nav-sep {
-    display: none;
-  }
-
-  .page-header-nav a {
-    padding: 3px 5px;
+/* ===== SMALLER SCREENS ===== */
+@media (max-width: 1200px) {
+  :root {
+    --page-side: 2rem;
   }
 }
 
-
-/* ===== RESPONSIVE ===== */
-
-/* — Tablet large (≤1200px): reduce side padding — */
-@media screen and (max-width: 75em) {
-  section {
-    padding: 0.5rem 2rem 2rem;
-  }
-
-  .gitgraph-detail {
-    right: 2rem;
+@media (max-width: 1024px) {
+  :root {
+    --page-side: 1rem;
   }
 }
 
-/* — Tablet small / iPad (≤1024px): tighter padding — */
-@media screen and (max-width: 64em) {
-  section {
-    padding: 0.5rem 1rem 2rem;
+@media (max-width: 768px) {
+  :root {
+    --page-side: 0.5rem;
   }
 
-  .gitgraph-detail {
-    right: 1rem;
-  }
-}
-
-/* — Mobile (≤768px): git graph left, panels right — */
-@media screen and (max-width: 48em) {
-  .gitgraph-page {
-    min-height: 0;
+  .page-section {
+    padding-bottom: 1rem;
   }
 
-  section {
-    padding: 0.5rem 0.5rem 1rem;
+  .page-header h1 {
+    font-size: var(--txt-xl);
   }
 
-  /* Panels stretch from git-graph edge (left set by JS) to right edge */
-  .gitgraph-detail {
-    right: 0.5rem !important;
-    max-height: min(46vh, 360px) !important;
-    overflow-y: auto;
-    font-size: var(--txt-sm);
-    padding: 0.5rem 0.7rem;
-    margin-bottom: 0;
+  /* In the index, the name shares its line with the button of the menu. */
+  .page-header h1:first-child {
+    font-size: clamp(var(--txt-lg), 5.6vw, var(--txt-xl));
   }
 
-  .expanded-panels .gitgraph-detail {
-    max-height: min(46vh, 340px) !important;
-    overflow-y: auto !important;
+  .page-subtitle {
+    font-size: 0.72rem;
+    letter-spacing: 0;
   }
 
-  #detail-presentation {
-    max-height: none !important;
-    overflow-y: visible !important;
+  .social-links {
+    gap: clamp(0.35rem, 2vw, 0.5rem);
   }
 
-}
-
-/* — Very small screens (≤400px): even more compact — */
-@media screen and (max-width: 25em) {
-  section {
-    padding: 0.3rem 0.25rem 0.8rem;
+  .page-nav {
+    gap: 0.4rem 0.25rem;
   }
 
-  .gitgraph-detail {
-    font-size: var(--txt-xs);
-    padding: 0.4rem 0.5rem;
-    right: 0.25rem !important;
-    max-height: min(42vh, 300px) !important;
+  .page-nav a {
+    padding: 5px;
   }
 
-  .gitgraph-detail::before {
-    font-size: var(--txt-2xs);
+  .page-nav a + a::before {
+    content: none;
   }
 
-}
+  .site-footer {
+    text-align: center;
+  }
 
-/* Hamburger menu, "Downloads" group (the last, titled group of ToolsNavConfig in
-   _layouts/default.html): pinned to the bottom of the panel as small inline
-   chips, with the same look as the header mini-nav pills, so it stays at hand
-   without competing with the page list. CV-only: the other tools don't load
-   this file (their own titled menu groups are untouched). */
-.nav-menu > .nav-menu-group--titled:last-child {
-  margin-top: auto;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--border, var(--clr-border));
-}
-.nav-menu > .nav-menu-group--titled:last-child .nav-menu-group-title {
-  flex-basis: 100%;
-  margin: 0;
-  padding: 0;
-  font-size: var(--txt-xs);
-}
-/* The panel is 100vh tall (theme); on mobile browsers that can sit under the
-   address bar, hiding exactly these bottom-pinned chips. Use the visible height
-   where supported (CV-only override). */
-@supports (height: 100dvh) {
-  .nav-menu { height: 100dvh; }
-}
-.nav-menu > .nav-menu-group--titled:last-child .nav-menu-item {
-  font-size: var(--txt-sm);
-  padding: 3px 10px;
-  border-radius: 3px;
-  border: 1px solid var(--border, var(--clr-border));
-  background: var(--bg-tertiary, var(--clr-chart-bg));
-  color: var(--accent, var(--clr-primary));
-}
-.nav-menu > .nav-menu-group--titled:last-child .nav-menu-item:hover {
-  background: var(--border, var(--clr-border));
-  border-color: var(--border, var(--clr-border));
-  color: var(--accent-hover, var(--clr-primary-h));
-}
-.nav-menu > .nav-menu-group--titled:last-child .nav-menu-item.active {
-  border-color: var(--accent, var(--clr-primary));
+  /* Only one thing to scroll under the finger: in the index, the box and not its lists. */
+  .timeline--index .timeline-entry:not(#detail-presentation) {
+    --box-max: min(46vh, 360px);
+  }
+
+  .timeline--index .sub-scroll {
+    max-height: none;
+  }
 }

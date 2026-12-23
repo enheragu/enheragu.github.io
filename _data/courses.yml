@@ -12,6 +12,17 @@
 #   cvn: CVN-only fields (never rendered): title (official, if different),
 #        entity (full name), entity_type, city, objectives,
 #        listed (date of the CVN that already includes it; absent = new).
+- title: "Actuación ante caso de emergencia"
+  entity: "UMH"
+  start: "2026-12-14"
+  end: "2026-12-17"
+  hours: 5
+  cv: false               # CVN only
+  cvn:
+    title: "ACTUACIÓN ANTE CASO DE EMERGENCIA (3ª edición 2026)"
+    entity: "Universidad Miguel Hernández de Elche (Sección de Prevención de Riesgos Laborales)"
+    entity_type: "Universidad"
+    objectives: "Conceptos básicos sobre fuego, combustión y propagación del calor; causas y clases de incendios; métodos, agentes y equipos de extinción; protección activa y pasiva; señalización y alumbrado de emergencia; Plan de Emergencia de la UMH y equipos de emergencia; procedimientos de actuación ante incendios, accidentes, agresiones, amenaza de bomba, fenómenos meteorológicos adversos y disturbios; simulacros."
 - title: "Formación Depósito Tesis y Orientación Postdoctoral"
   entity: "UMH"
   instructor: "Juan Manuel Pérez García"

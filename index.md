@@ -1,16 +1,14 @@
 ---
 title: CV
 layout: default
-custom_js: 
-- /js/gitgraph.1.0.0.min.js
-- /js/gitgraph-common.js
-- /js/index.js
+custom_css:
+- /css/timeline.css
 ---
 
-<section class="gitgraph-page">
-    <div class="cv-header">
+<section class="page-section">
+    <div class="page-header">
         <h1>Enrique Heredia Aguado</h1>
-        <span class="cv-subtitle">Robotics, Computer Vision and AI · PhD Student</span>
+        <span class="page-subtitle">Robotics, Computer Vision and AI · PhD Student</span>
         <div class="social-links">
             <a href="https://github.com/enheragu" target="_blank" rel="noopener noreferrer" title="GitHub">
                 <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -39,27 +37,36 @@ custom_js:
         </div>
         {% include page_nav.html %}
     </div>
-    <!-- GitGraph canvas (wrapper enables horizontal scroll without clipping panels) -->
-    <div class="gitgraph-container">
-        <canvas id="gitGraph" role="img" aria-label="Interactive git-graph timeline of my career. The same content follows as text sections."></canvas>
-    </div>
-    <!-- Dynamic publication counts + section labels (Liquid → JS, single source in _data) -->
-    <script>
-    window.pubCounts = {
-      {% for cat in site.data.publications %}{{ cat.type_key }}: {{ cat.entries | size }}{% unless forloop.last %}, {% endunless %}{% endfor %}
-    };
-    window.cvLabels = {
-      {% for item in site.data.cv_sections.items %}{% if item.edu %}{% assign e = site.data.education[item.edu] %}"{{ item.id }}": {{ "[" | append: e.dates | append: "] · " | append: e.degree | append: " · " | append: e.institution | jsonify }},
-      {% elsif item.job %}{% capture jl_str %}{% include job_label.html key=item.job %}{% endcapture %}"{{ item.id }}": {{ jl_str | jsonify }},
-      {% elsif item.label %}"{{ item.id }}": {{ item.label | jsonify }},
-      {% endif %}{% endfor %}
-    };
-    </script>
+    {% comment %}
+      The timeline (css/timeline.css): a branch for each `group` of _data/cv_sections.yml, except the first one, which
+      is on the main branch.
+    {% endcomment %}
+    <div class="timeline timeline--index" style="--branch: var(--pal-gray)">
     {% for item in site.data.cv_sections.items %}{% if item.print_only %}{% continue %}{% endif %}
-    {% if item.group %}<h2 class="visually-hidden">{{ item.group }}</h2>{% endif %}
-    <div id="{{ item.id }}" class="gitgraph-detail{% if item.collapsed %} collapsed{% endif %}"{% if item.collapsed %} data-collapsible="true"{% endif %}>
-        {% if item.edu %}{% assign e = site.data.education[item.edu] %}<h3 class="visually-hidden">[{{ e.dates }}] · {{ e.degree }} · {{ e.institution }}</h3>{% elsif item.job %}<h3 class="visually-hidden">{% include job_label.html key=item.job %}</h3>{% elsif item.label %}<h3 class="visually-hidden">{{ item.label }}</h3>{% endif %}
-        {% include_relative {{ site.data.cv_sections.content_path }}/{{item.id  | replace: '-', '_'}}.html %}
-    </div>
+        {%- capture label %}{% include entry_label.html item=item %}{% endcapture -%}
+        {%- if item.group -%}
+        {%- if forloop.first -%}
+        <h2 class="timeline-title">{{ item.group }}</h2>
+        {%- else -%}
+        {%- if branch -%}
+        </div>
+        {%- endif %}
+        <p class="timeline-point">{% if branch %}merge {{ branch }}{% endif %}</p>
+        <div class="timeline-branch" style="--branch: var(--pal-{{ item.color }})">
+        <h2 class="timeline-tag"><span>{{ item.group }}</span></h2>
+        {%- assign branch = item.group -%}
+        {%- endif -%}
+        {%- endif %}
+        <div id="{{ item.id }}" class="timeline-entry">
+            {% if label != "" %}<h3 class="timeline-title">{{ label }}{% if item.pub_types %} ({% include pub_count.html types=item.pub_types %}){% endif %}</h3>{% endif %}
+            <div class="timeline-box scroll-box">
+            {% include_relative {{ site.data.cv_sections.content_path }}/{{ item.id | replace: '-', '_' }}.html %}
+            </div>
+        </div>
     {% endfor %}
+        </div>
+        <p class="timeline-point">merge {{ branch }}</p>
+        {% comment %} The address is drawn by the stylesheet, so it is not text of the page; clicking copies it. {% endcomment %}
+        <p class="timeline-title">Feel free to reach out! :)&ensp;·&ensp;<a class="obf-mail obf-mail--drawn" data-u="e.heredia" data-d="umh.es" href="#"></a></p>
+    </div>
 </section>

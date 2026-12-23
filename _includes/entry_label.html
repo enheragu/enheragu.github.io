@@ -1,0 +1,18 @@
+{%- comment -%}
+  Name of an entry of a timeline, with its dates first: "[dates] · name". The same in the web and in the PDF — usage:
+    {% include entry_label.html item=item %}
+  item: an entry of cv_sections.yml, academic.yml, projects.yml or a campaign of galleries.yml, with
+    edu:   key of education.yml       job:  key of employment.yml
+    name:  with from / to / ongoing   label: as it is
+{%- endcomment -%}
+{%- assign el_item = include.item -%}
+{%- if el_item.edu -%}
+  {%- assign el_edu = site.data.education[el_item.edu] -%}
+  [{{ el_edu.dates }}] · {{ el_edu.degree }} · {{ el_edu.institution }}
+{%- elsif el_item.job -%}
+  {%- include job_label.html key=el_item.job -%}
+{%- elsif el_item.name -%}
+  [{% include date_span.html from=el_item.from to=el_item.to ongoing=el_item.ongoing %}] · {{ el_item.name }}
+{%- else -%}
+  {{ el_item.label }}
+{%- endif -%}

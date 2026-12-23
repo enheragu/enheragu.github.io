@@ -1,0 +1,257 @@
+/* The timelines of the CV, drawn as the history of a repository: a branch for each part, a point for each entry.
+   Titles and boxes follow the normal flow of the page, and the lines are pseudo-elements of their containers.
+
+     .timeline              the main branch, from its first row to its last one
+       .timeline-branch     a branch of its parent, also inside another branch
+         .timeline-tag      its name, at its first point
+         .timeline-entry    a title and its box, or only a box, that of the branch
+       .timeline-point      a point of the parent: where a branch comes back, or a step before the next one
+
+   The page sets the color, --branch, in .timeline and in each .timeline-branch. */
+
+.timeline {
+  --rail: 55px;          /* from a branch to the next one */
+  --step: 40px;          /* from a point to the next one */
+  --after-box: 48px;     /* from a box to the next point */
+  --row: 20px;           /* height of a row with a point */
+  --line: 3px;
+  --dot: 14px;
+  /* From (0, 0) to (rail, step), with the thickness of the line; the way back is its mirror image. */
+  --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 40'%3E%3Cpath d='M1.5 0C1.5 20 56.5 20 56.5 40' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;    /* the lines stay behind the points of any branch */
+  margin-left: 18px;
+}
+
+.timeline-branch {
+  position: relative;
+  display: flow-root;
+  margin-left: var(--rail);
+}
+
+/* ── Lines ── */
+
+.timeline::before,
+.timeline-branch::before,
+.timeline-branch::after,
+.timeline-tag::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background: var(--branch);
+}
+
+.timeline::before,
+.timeline-branch::before {
+  top: calc(var(--row) / 2);
+  bottom: calc(var(--row) / 2);
+  left: calc(var(--line) / -2);
+  width: var(--line);
+}
+
+.timeline-branch::before {
+  bottom: calc(var(--step) - var(--row) / 2);
+}
+
+.timeline-branch::after,
+.timeline-tag::after {
+  left: calc(var(--rail) * -1 - var(--line) / 2);
+  width: calc(var(--rail) + var(--line));
+  height: var(--step);
+  -webkit-mask: var(--curve) 0 0 / 100% 100%;
+  mask: var(--curve) 0 0 / 100% 100%;
+}
+
+.timeline-tag::after {
+  bottom: calc(var(--row) / 2);
+}
+
+.timeline-branch::after {
+  bottom: calc(var(--row) / -2);
+  transform: scaleX(-1);
+}
+
+/* ── Rows with a point ── */
+
+.timeline-title,
+.timeline-tag,
+.timeline-point {
+  position: relative;
+  min-height: var(--row);
+  margin: 0 0 calc(var(--step) - var(--row));
+  font-family: var(--font-sans);
+  line-height: var(--row);
+}
+
+.timeline-title::before,
+.timeline-tag::before,
+.timeline-point::before {
+  content: '';
+  position: absolute;
+  top: calc((var(--row) - var(--dot)) / 2);
+  left: calc(var(--dot) / -2);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--branch);
+}
+
+.timeline-title {
+  padding-left: 31px;
+  color: oklch(from var(--branch) min(l, var(--ink-l)) c h);
+  font-size: 15px;
+  font-weight: var(--txt-w-bold);
+}
+
+.timeline-tag {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  padding-left: 11px;
+  font-size: 14px;
+  font-weight: var(--txt-w-bold);
+}
+
+.timeline-tag > span {
+  padding: 0 10px;
+  border-radius: 3px;
+  background: var(--branch);
+  color: oklch(from var(--branch) clamp(0, (.65 - l) * 1000, 1) 0 0);   /* white, or black on a light color */
+  line-height: 25px;
+  white-space: nowrap;
+}
+
+.timeline-point {
+  padding-left: 14px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* ── Boxes ── */
+
+.timeline-box {
+  margin: calc(30px - var(--row) / 2) 0 calc(var(--after-box) - var(--row) / 2) 26px;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow);
+  font-size: var(--txt-md);
+  line-height: 1.6;
+}
+
+.timeline-entry {
+  scroll-margin-top: 4rem;
+}
+
+/* The entry that a link points to, for a moment. */
+.timeline-entry:target .timeline-box {
+  animation: timeline-target 2.5s ease-out;
+}
+
+@keyframes timeline-target {
+  0%, 60% { outline: 2px solid var(--accent); outline-offset: 2px; }
+  100%    { outline: 2px solid transparent; outline-offset: 2px; }
+}
+
+/* ── What a box holds ── */
+
+.timeline-box > :first-child {
+  margin-top: 0;
+}
+
+.timeline-box > :last-child {
+  margin-bottom: 0;
+}
+
+.timeline-box h4 {
+  margin: 1rem 0 .3rem;
+  color: oklch(from var(--branch) min(l, var(--ink-l)) c h);
+  font-size: var(--txt-md);
+  font-weight: var(--txt-w-semibold);
+}
+
+.timeline-box p,
+.timeline-box ul {
+  margin-bottom: .5rem;
+}
+
+.timeline-box ul:not(.pub-list) {
+  padding-left: 1.2rem;
+}
+
+.timeline-box li {
+  margin-bottom: .3rem;
+}
+
+.timeline-box :is(p, li) {
+  color: var(--text-secondary);
+}
+
+.timeline-box :is(strong, .pub-self) {
+  color: var(--text-primary);
+}
+
+.timeline-box cite {
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+/* ── Smaller screens ── */
+
+@media (max-width: 1200px) {
+  .timeline {
+    --rail: 35px;
+    --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 40'%3E%3Cpath d='M1.5 0C1.5 20 36.5 20 36.5 40' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");
+  }
+
+  .timeline-title {
+    font-size: 14px;
+  }
+
+  .timeline-tag {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .timeline {
+    --rail: 18px;
+    --step: 25px;
+    --after-box: 43px;
+    --row: 17px;
+    --line: 2px;
+    --dot: 7px;
+    --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 25'%3E%3Cpath d='M1 0C1 12.5 19 12.5 19 25' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+    margin-left: 9px;
+  }
+
+  .timeline-title {
+    padding-left: 23px;
+    font-size: 12px;
+  }
+
+  .timeline-tag {
+    padding-left: 8px;
+    font-size: 11px;
+  }
+
+  .timeline-tag > span {
+    line-height: 22px;
+  }
+
+  .timeline-box {
+    margin-top: 11px;
+    margin-left: 23px;
+    padding: .5rem .7rem;
+    font-size: var(--txt-sm);
+  }
+}
+
+@media (max-width: 400px) {
+  .timeline-box {
+    padding: .4rem .5rem;
+    font-size: var(--txt-xs);
+  }
+}

@@ -20,13 +20,13 @@ custom_js:
   data-mode / data-filter on events (travel_event_filters.html) drive what shows.
   The stage (globe) is the immersive part; the travel log below uses the CV's
   own panel + publication-list widgets (pub-list, pub-type-badge) on a git-style
-  trunk (the CV's gitgraph look, no branches): one commit per trip, disc = I was
-  there, diamond = without me, colour = category. Each row is one button.
+  trunk (the look of the CV's timelines, no branches): one commit per trip, disc = I was
+  there, diamond = without me, color = category. Each row is one button.
 {% endcomment %}
 {% assign tv = site.data.travels %}
 {% capture house_icon %}<svg class="travel-house" viewBox="-5 -5 10 10" aria-hidden="true"><path d="M-3.6,0.4 L0,-3 L3.6,0.4 M-2.6,-0.5 V3 H2.6 V-0.5"/></svg>{% endcapture %}
 <div class="travel-page">
-    <section class="travel-top">
+    <section class="page-section travel-top">
         <div class="page-header travel-header">
             <div class="page-brand-muted">{{ site.title }}</div>
             {% include page_nav.html %}
@@ -103,7 +103,7 @@ custom_js:
         <p class="travel-hint" data-travel-hint aria-live="polite"></p>
     </div>
 
-    <section class="travel-log-wrap">
+    <section class="page-section travel-log-wrap">
         <div class="travel-log-panel">
             <h2 class="travel-log-title" id="travel-log">Travel log</h2>
             <p class="travel-log-lead">Pick a trip to find it on the globe.</p>
