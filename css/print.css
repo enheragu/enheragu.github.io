@@ -5,18 +5,19 @@
    =================================================================== */
 
 :root {
-  /* Section colors on paper, by the names of the palette of the theme */
-  --pal-gray: #57606a;
-  --pal-blue: #58a6ff;
-  --pal-amber: #d29922;
-  --pal-green: #3fb950;
-  --pal-red: #f85149;
-  --pal-purple: #bc8cff;
+  /* Section colors on paper: the light palette of the theme (theme-tokens.css), which is also the one of the papers */
+  --pal-gray: #769393;
+  --pal-blue: #0171ba;
+  --pal-amber: #f6ae2d;
+  --pal-green: #78b01c;
+  --pal-red: #f23535;
+  --pal-purple: #a66497;
+  --ink-l: .53;        /* lightness of a color when it writes text, as in the web */
 
   --ink: #1f2328;
   --muted: #57606a;
   --line: #d0d7de;
-  --accent: #58a6ff;   /* nocturnal blue — matches the section tags & the decorative strips */
+  --accent: var(--pal-blue);
   --mono: "JetBrains Mono", "Cascadia Code", Consolas, Menlo, monospace;
 }
 
@@ -101,8 +102,8 @@ a {
    section; the section name is a colored tag. No offset branches or fork/merge
    curves — clean and page-break safe. */
 .print-cv {
-  --branch: #57606a;
-  border-left: 0.9mm solid #57606a;    /* main trunk (gray) */
+  --branch: var(--pal-gray);
+  border-left: 0.9mm solid var(--pal-gray);    /* main trunk (gray) */
   padding-left: 0;
 }
 
@@ -132,7 +133,7 @@ h2.print-section {
 }
 h2.print-section > span {
   display: inline-block;
-  color: #ffffff;
+  color: oklch(from var(--branch) clamp(0, (.65 - l) * 1000, 1) 0 0);   /* white, or black on a light color */
   background: var(--branch);
   padding: 0.7mm 3mm;
   border-radius: 1.6mm;
@@ -169,7 +170,7 @@ h2.print-section > span {
 
 /* Inline subheading label (e.g. "Languages:") — keep the section color like the
    block h3 subheadings, even though it sits inline. */
-.print-subhead { color: var(--branch, var(--muted)); }
+.print-subhead { color: oklch(from var(--branch, var(--muted)) min(l, var(--ink-l)) c h); }
 
 /* Entry = commit on the branch rail. The role/title is clean sans-serif; only
    the date keeps the monospace "commit" accent (see .print-date below). */
@@ -186,7 +187,7 @@ h3.print-entry {
 h3.print-entry .print-date {
   font-family: var(--mono);
   font-weight: 600;
-  color: var(--branch);
+  color: oklch(from var(--branch) min(l, var(--ink-l)) c h);
 }
 /* Commit dot on the gray trunk (colored by its section) */
 h3.print-entry::before {
@@ -241,7 +242,7 @@ h3.print-entry + h3.print-entry::before { top: 1.5mm; }
    matching the web panels — h3 AND h4 ("Publications and References", "Related
    Repositories"…). */
 .print-panel h3,
-.print-panel h4 { color: var(--branch, var(--muted)); }
+.print-panel h4 { color: oklch(from var(--branch, var(--muted)) min(l, var(--ink-l)) c h); }
 
 .print-panel p {
   margin-bottom: 0.7mm;
@@ -302,10 +303,10 @@ h3.print-entry + h3.print-entry::before { top: 1.5mm; }
   flex-shrink: 0;
 }
 
-.cv-fact--blue   { --fact-tone: #0969da; }
-.cv-fact--green  { --fact-tone: #1a7f37; }
-.cv-fact--amber  { --fact-tone: #9a6700; }
-.cv-fact--purple { --fact-tone: #8250df; }
+.cv-fact--blue   { --fact-tone: var(--pal-blue); }
+.cv-fact--green  { --fact-tone: var(--pal-green); }
+.cv-fact--amber  { --fact-tone: var(--pal-amber); }
+.cv-fact--purple { --fact-tone: var(--pal-purple); }
 
 /* Interactive-only bits hidden in the print version. `.web-only` marks in-site
    navigation links ([more details] / [Check more details]) that jump to another

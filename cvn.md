@@ -60,7 +60,7 @@ custom_css:
     </div>
 
     {%- assign ids = site.data.profile.identifiers %}
-    <section class="cvn-section" style="--sec: #57606a; --sec-text: #ffffff;">
+    <section class="cvn-section" style="--sec: #769393;">
         <h2>Datos de identificación</h2>
         {%- comment -%} ORCID (linked), then the curated public profiles, shown/printed but not
            copied to the FECYT editor (skip). ScopusID/ResearcherID hidden while those profiles
@@ -73,14 +73,14 @@ custom_css:
     </section>
 
     {%- comment -%} ===== Employment (a job, or each of its cvn.contracts) ===== {%- endcomment %}
-    <section class="cvn-section" style="--sec: #d29922;">
+    <section class="cvn-section" style="--sec: #f6ae2d;">
         <h2>Situación profesional actual <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         {%- for pair in site.data.employment %}{% assign j = pair[1] %}{% if j.cvn == false %}{% continue %}{% endif %}{% assign jk = pair[0] %}
         {%- if j.cvn.contracts %}{% for k in j.cvn.contracts %}{% if k.ongoing %}{% include cvn_job.html key=jk k=k current=true %}{% endif %}{% endfor %}
         {%- elsif j.ongoing %}{% include cvn_job.html key=jk current=true %}{% endif %}
         {%- endfor %}
     </section>
-    <section class="cvn-section" style="--sec: #d29922;">
+    <section class="cvn-section" style="--sec: #f6ae2d;">
         <h2>Cargos y actividades desempeñados con anterioridad <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         {%- comment -%} newest first: "start~key~contract index" strings, sorted {%- endcomment %}
         {%- assign prev = "" | split: "" %}
@@ -95,7 +95,7 @@ custom_css:
     </section>
 
     {%- comment -%} ===== Education ===== {%- endcomment %}
-    <section class="cvn-section" style="--sec: #58a6ff;">
+    <section class="cvn-section" style="--sec: #0171ba;">
         <h2>Formación académica recibida · Titulación universitaria <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         {%- assign edu_keys = "bsc,msc" | split: "," %}
         {%- for k in edu_keys %}{% assign e = site.data.education[k] %}{% assign c = e.cvn %}
@@ -125,7 +125,7 @@ custom_css:
     {%- comment -%} ===== Courses received ===== {%- endcomment %}
     {%- assign crs_groups = "false,true" | split: "," %}
     {%- for g in crs_groups %}
-    <section class="cvn-section" style="--sec: #bc8cff;">
+    <section class="cvn-section" style="--sec: #a66497;">
         <h2>{% if g == "true" %}Cursos y seminarios recibidos de perfeccionamiento, innovación y mejora docente{% else %}Formación especializada, continuada, técnica, profesionalizada, de reciclaje y actualización{% endif %} <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         {%- for cr in site.data.courses %}{% assign tt = cr.teacher_training | default: false | append: "" %}{% if tt != g %}{% continue %}{% endif %}{% assign c = cr.cvn %}{% assign ctitle = c.title | default: cr.title %}
         {%- capture f -%}
@@ -151,7 +151,7 @@ custom_css:
     {%- endfor %}
 
     {%- comment -%} ===== Teaching ===== {%- endcomment %}
-    <section class="cvn-section" style="--sec: #bc8cff;">
+    <section class="cvn-section" style="--sec: #a66497;">
         <h2>Actividad docente · Formación académica impartida <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         {%- for tch in site.data.teaching %}{% assign c = tch.cvn %}{% assign nk = "teaching:" | append: c.code | append: "/" | append: tch.year %}{% assign ects = tch.ects | append: "" | replace: ".", "," %}
         {%- capture f -%}
@@ -181,7 +181,7 @@ custom_css:
     </section>
 
     {%- comment -%} ===== Projects ===== {%- endcomment %}
-    <section class="cvn-section" style="--sec: #f85149;">
+    <section class="cvn-section" style="--sec: #f23535;">
         <h2>Proyectos de I+D+i financiados en convocatorias competitivas <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         <p class="cvn-note">Fechas = las del proyecto (manual CVN 1.4.3, campos 050.020.010.270 y .410); tu periodo de participación va en «Explicación narrativa de la aportación». Valores admitidos (Anexo I del manual): Tipo de participación = Investigador principal / Miembro de equipo / Colaborador / Coordinador / Otros; Grado de contribución = Investigador/a, Técnico/a, Titulado/a universitario/a en formación, coordinación… u Otros.</p>
         {%- assign n_proj = 0 %}
@@ -211,7 +211,7 @@ custom_css:
     </section>
 
     {%- comment -%} ===== Publications ===== {%- endcomment %}
-    <section class="cvn-section" style="--sec: #3fb950;">
+    <section class="cvn-section" style="--sec: #78b01c;">
         <h2>Publicaciones, documentos científicos y técnicos <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         <p class="cvn-note">Mejor importarlas desde ORCID o Scopus (ver arriba); aquí, los datos para completar tras importar.</p>
         {%- assign pub_kinds = "journal,book_chapter" | split: "," %}
@@ -249,7 +249,7 @@ custom_css:
     </section>
 
     {%- comment -%} ===== Congresses (dates and city from the travel events) ===== {%- endcomment %}
-    <section class="cvn-section" style="--sec: #3fb950;">
+    <section class="cvn-section" style="--sec: #78b01c;">
         <h2>Trabajos presentados en congresos nacionales o internacionales <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         {%- assign conf_kinds = "conference_paper,presentation,poster" | split: "," %}
         {%- for kind in conf_kinds %}{% assign cat = pubs | where: "type_key", kind | first %}
@@ -281,7 +281,7 @@ custom_css:
     </section>
 
     {%- comment -%} ===== Awards ===== {%- endcomment %}
-    <section class="cvn-section" style="--sec: #d29922;">
+    <section class="cvn-section" style="--sec: #f6ae2d;">
         <h2>Premios, menciones y distinciones <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         {%- assign cat = pubs | where: "type_key", "award" | first %}
         {%- for e in cat.entries %}{% assign c = e.cvn %}
@@ -297,7 +297,7 @@ custom_css:
 
     {%- comment -%} ===== Stays and their grants ===== {%- endcomment %}
     {%- assign stays = trav.events | where: "kind", "stay" %}
-    <section class="cvn-section" style="--sec: #d29922;">
+    <section class="cvn-section" style="--sec: #f6ae2d;">
         <h2>Estancias en centros públicos o privados <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         {%- for s in stays %}{% assign c = s.cvn %}{% assign pl = trav.places | where: "id", s.place | first %}
         {%- assign s_from = s.certified.from | default: s.from %}{% assign s_to = s.certified.to | default: s.to %}
@@ -315,7 +315,7 @@ custom_css:
         {% include cvn_item.html title=t listed=c.listed fields=f %}
         {%- endfor %}
     </section>
-    <section class="cvn-section" style="--sec: #d29922;">
+    <section class="cvn-section" style="--sec: #f6ae2d;">
         <h2>Ayudas y becas obtenidas <button type="button" class="cvn-copy" data-cvn-copy="new">Copiar nuevos</button></h2>
         {%- assign granted_events = trav.events | where_exp: "ev", "ev.grant" %}
         {%- for s in granted_events %}{% assign g = s.grant %}{% assign c = s.cvn %}
@@ -338,7 +338,7 @@ custom_css:
     </section>
 
     {%- comment -%} ===== Outputs without a direct CVN section ===== {%- endcomment %}
-    <section class="cvn-section" style="--sec: #3fb950;">
+    <section class="cvn-section" style="--sec: #78b01c;">
         <h2>Software, datos, código y preprints</h2>
         <p class="cvn-note">Sin apartado CVN directo: revisar en el editor dónde encajan (los preprints no se suelen incluir hasta su publicación).</p>
         {%- assign other_kinds = "software,research_data,analysis_code,preprint" | split: "," %}
