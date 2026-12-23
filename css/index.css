@@ -89,7 +89,9 @@ code {
   font-family: var(--font-mono);
   font-size: var(--txt-xs);
   letter-spacing: 0.03em;
-  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
 }
 
 /* ===== HEADER OF THE PAGES ===== */
@@ -552,7 +554,7 @@ code {
   }
 
   .site-footer {
-    text-align: center;
+    justify-content: center;
   }
 
   /* Only one thing to scroll under the finger: in the index, the box and not its lists. */

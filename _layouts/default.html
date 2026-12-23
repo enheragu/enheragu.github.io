@@ -109,7 +109,10 @@
         </main>
 
         <!-- Site-wide footer -->
-        <footer class="site-footer">Last updated: {{ site.time | date: "%-d %B %Y" }}</footer>
+        <footer class="site-footer">
+          {% include cookie_settings.html %}
+          <span>Last updated: {{ site.time | date: "%-d %B %Y" }}</span>
+        </footer>
 
     <!-- Scripts: ui-core.js first, and those of the page last -->
     {% include load_file.html file='ui-core.js' theme=true %}
