@@ -925,7 +925,7 @@
   type_key: "software"
   entries:
     - key: "heredia2026psychometric_tools"
-      title: "Psychometric Tools: An Interactive Web Applications for Measurement and Assessment Research"
+      title: "Psychometric Tools: Interactive Web Applications for Measurement and Assessment Research"
       year: 2026
       authors:
         - "Enrique Heredia-Aguado"
@@ -936,7 +936,7 @@
       bibtex: |-
         @software{heredia2026psychometric_tools,
           author = {Heredia-Aguado, Enrique and Rujano, Alejandro},
-          title = {Psychometric Tools: An Interactive Web Applications for Measurement and Assessment Research},
+          title = {Psychometric Tools: Interactive Web Applications for Measurement and Assessment Research},
           month = {mar},
           year = {2026},
           publisher = {Zenodo},
